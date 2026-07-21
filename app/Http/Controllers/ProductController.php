@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Product;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate; // Imported the Gate Facade for Laravel 11+ compatibility
 use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
@@ -35,7 +36,7 @@ class ProductController extends Controller
      */
     public function create()
     {
-        $this->authorize('create', Product::class);
+        Gate::authorize('create', Product::class);
         return view('products.create');
     }
 
@@ -44,7 +45,7 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-        $this->authorize('create', Product::class);
+        Gate::authorize('create', Product::class);
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -81,7 +82,7 @@ class ProductController extends Controller
      */
     public function edit(Product $product)
     {
-        $this->authorize('update', $product);
+        Gate::authorize('update', $product);
         return view('products.edit', compact('product'));
     }
 
@@ -90,7 +91,7 @@ class ProductController extends Controller
      */
     public function update(Request $request, Product $product)
     {
-        $this->authorize('update', $product);
+        Gate::authorize('update', $product);
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
@@ -122,7 +123,7 @@ class ProductController extends Controller
      */
     public function destroy(Product $product)
     {
-        $this->authorize('delete', $product);
+        Gate::authorize('delete', $product);
 
         if ($product->image) {
             Storage::disk('public')->delete($product->image);

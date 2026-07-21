@@ -1,70 +1,157 @@
 <x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            ⚙️ Admin Dashboard
-        </h2>
-    </x-slot>
+    <x-slot name="header">⚙️ Admin Dashboard</x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <div>
+        @if(session('success'))
+            <div class="alert alert-success">{{ session('success') }}</div>
+        @endif
 
-            <!-- Stats -->
-            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-                <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow">
-                    <p class="text-gray-500 text-sm">Total Users</p>
-                    <h3 class="text-3xl font-bold text-indigo-600">{{ \App\Models\User::count() }}</h3>
-                </div>
-                <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow">
-                    <p class="text-gray-500 text-sm">Hospitals</p>
-                    <h3 class="text-3xl font-bold text-blue-600">{{ \App\Models\User::where('role','hospital')->count() }}</h3>
-                </div>
-                <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow">
-                    <p class="text-gray-500 text-sm">Retailers</p>
-                    <h3 class="text-3xl font-bold text-green-600">{{ \App\Models\User::where('role','retailer')->count() }}</h3>
-                </div>
-                <div class="bg-white dark:bg-gray-800 rounded-lg p-6 shadow">
-                    <p class="text-gray-500 text-sm">Personal Users</p>
-                    <h3 class="text-3xl font-bold text-yellow-600">{{ \App\Models\User::where('role','personal')->count() }}</h3>
-                </div>
+        <!-- Stats Grid -->
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px;">
+            <div class="card">
+                <div class="card-title">Total Users</div>
+                <div class="card-value" style="color:var(--mauve)">{{ \App\Models\User::count() }}</div>
+                <div style="font-size:12px;color:var(--subtext);margin-top:8px;">↑ All registered users</div>
             </div>
+            <div class="card">
+                <div class="card-title">Hospitals</div>
+                <div class="card-value" style="color:var(--blue)">{{ \App\Models\User::where('role','hospital')->count() }}</div>
+                <div style="font-size:12px;color:var(--subtext);margin-top:8px;">↑ Hospital accounts</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Retailers</div>
+                <div class="card-value" style="color:var(--green)">{{ \App\Models\User::where('role','retailer')->count() }}</div>
+                <div style="font-size:12px;color:var(--subtext);margin-top:8px;">↑ Retailer accounts</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Personal Users</div>
+                <div class="card-value" style="color:var(--yellow)">{{ \App\Models\User::where('role','personal')->count() }}</div>
+                <div style="font-size:12px;color:var(--subtext);margin-top:8px;">↑ Personal accounts</div>
+            </div>
+        </div>
 
-            <!-- Users Table -->
-            <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-                <h3 class="text-lg font-semibold mb-4 text-gray-800 dark:text-gray-200">All Users</h3>
-                <table class="w-full text-sm text-left">
-                    <thead class="text-gray-500 border-b dark:border-gray-700">
+        <!-- Second Row -->
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px;">
+            <div class="card">
+                <div class="card-title">Total Products</div>
+                <div class="card-value" style="color:var(--teal)">{{ \App\Models\Product::count() }}</div>
+                <div style="font-size:12px;color:var(--subtext);margin-top:8px;">Active in catalog</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Total Orders</div>
+                <div class="card-value" style="color:var(--peach)">{{ \App\Models\Order::count() }}</div>
+                <div style="font-size:12px;color:var(--subtext);margin-top:8px;">All time orders</div>
+            </div>
+            <div class="card">
+                <div class="card-title">Total Revenue</div>
+                <div class="card-value" style="color:var(--green);font-size:22px;">
+                    KES {{ number_format(\App\Models\Order::where('status','!=','cancelled')->sum('total'), 2) }}
+                </div>
+                <div style="font-size:12px;color:var(--subtext);margin-top:8px;">Excluding cancelled</div>
+            </div>
+        </div>
+
+        <!-- Users Table -->
+        <div class="card" style="margin-bottom:24px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                <div>
+                    <div style="font-size:15px;font-weight:700;color:var(--text)">All Users</div>
+                    <div style="font-size:12px;color:var(--subtext)">Manage registered accounts</div>
+                </div>
+                <a href="{{ route('register') }}" class="btn btn-mauve">+ Add User</a>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
                         <tr>
-                            <th class="pb-3">Name</th>
-                            <th class="pb-3">Email</th>
-                            <th class="pb-3">Phone</th>
-                            <th class="pb-3">Role</th>
-                            <th class="pb-3">Organization</th>
-                            <th class="pb-3">Joined</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Role</th>
+                            <th>Organization</th>
+                            <th>Joined</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach(\App\Models\User::latest()->get() as $u)
-                        <tr class="border-b dark:border-gray-700">
-                            <td class="py-3 text-gray-800 dark:text-gray-200">{{ $u->name }}</td>
-                            <td class="py-3 text-gray-600 dark:text-gray-400">{{ $u->email }}</td>
-                            <td class="py-3 text-gray-600 dark:text-gray-400">{{ $u->phone }}</td>
-                            <td class="py-3">
-                                <span class="px-2 py-1 rounded-full text-xs font-semibold
-                                    {{ $u->role == 'admin' ? 'bg-red-100 text-red-700' : '' }}
-                                    {{ $u->role == 'hospital' ? 'bg-blue-100 text-blue-700' : '' }}
-                                    {{ $u->role == 'retailer' ? 'bg-green-100 text-green-700' : '' }}
-                                    {{ $u->role == 'personal' ? 'bg-yellow-100 text-yellow-700' : '' }}">
-                                    {{ ucfirst($u->role) }}
-                                </span>
+                        <tr>
+                            <td style="font-weight:600;">{{ $u->name }}</td>
+                            <td style="color:var(--subtext)">{{ $u->email }}</td>
+                            <td style="color:var(--subtext)">{{ $u->phone ?? '—' }}</td>
+                            <td>
+                                @if($u->role === 'admin')
+                                    <span class="badge badge-mauve">Admin</span>
+                                @elseif($u->role === 'hospital')
+                                    <span class="badge badge-blue">Hospital</span>
+                                @elseif($u->role === 'retailer')
+                                    <span class="badge badge-green">Retailer</span>
+                                @else
+                                    <span class="badge badge-yellow">Personal</span>
+                                @endif
                             </td>
-                            <td class="py-3 text-gray-600 dark:text-gray-400">{{ $u->organization ?? '—' }}</td>
-                            <td class="py-3 text-gray-600 dark:text-gray-400">{{ $u->created_at->format('M d, Y') }}</td>
+                            <td style="color:var(--subtext)">{{ $u->organization ?? '—' }}</td>
+                            <td style="color:var(--subtext)">{{ $u->created_at->format('M d, Y') }}</td>
                         </tr>
                         @endforeach
                     </tbody>
                 </table>
             </div>
+        </div>
 
+        <!-- Recent Orders -->
+        <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+                <div>
+                    <div style="font-size:15px;font-weight:700;color:var(--text)">Recent Orders</div>
+                    <div style="font-size:12px;color:var(--subtext)">Latest customer orders</div>
+                </div>
+                <a href="{{ route('orders.index') }}" class="btn btn-surface">View All →</a>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Customer</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach(\App\Models\Order::with('user')->latest()->take(10)->get() as $order)
+                        <tr>
+                            <td style="font-weight:600;color:var(--mauve)">{{ $order->order_number }}</td>
+                            <td>
+                                <div style="font-weight:600;">{{ $order->user->name }}</div>
+                                <div style="font-size:11px;color:var(--subtext)">{{ ucfirst($order->user->role) }}</div>
+                            </td>
+                            <td style="font-weight:600;color:var(--green)">KES {{ number_format($order->total, 2) }}</td>
+                            <td style="color:var(--subtext)">{{ ucfirst(str_replace('_',' ',$order->payment_method)) }}</td>
+                            <td>
+                                @if($order->status === 'delivered')
+                                    <span class="badge badge-green">Delivered</span>
+                                @elseif($order->status === 'pending')
+                                    <span class="badge badge-yellow">Pending</span>
+                                @elseif($order->status === 'cancelled')
+                                    <span class="badge badge-red">Cancelled</span>
+                                @elseif($order->status === 'shipped')
+                                    <span class="badge badge-blue">Shipped</span>
+                                @else
+                                    <span class="badge badge-mauve">{{ ucfirst($order->status) }}</span>
+                                @endif
+                            </td>
+                            <td style="color:var(--subtext)">{{ $order->created_at->format('M d, Y') }}</td>
+                            <td>
+                                <a href="{{ route('orders.show', $order) }}" class="btn btn-surface" style="padding:6px 12px;font-size:12px;">View</a>
+                            </td>
+                        </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </x-app-layout>

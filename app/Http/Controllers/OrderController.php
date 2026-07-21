@@ -7,45 +7,88 @@ use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
+    /**
+     * Display a listing of orders.
+     */
     public function index()
     {
-        $user = auth()->user();
-
-        if ($user->role === 'admin') {
-            $orders = Order::with('user', 'items.product')
-                ->latest()->get();
-        } else {
-            $orders = Order::where('user_id', $user->id)
-                ->with('items.product')
-                ->latest()->get();
-        }
+        // Retrieve simulated orders from the user's session (defaults to empty list)
+        $orders = session()->get('orders_history', []);
+        
+        // Sort orders so the newest ones appear at the top
+        $orders = array_reverse($orders);
 
         return view('orders.index', compact('orders'));
     }
 
-    public function show(Order $order)
+    /**
+     * Store a newly created order from the cart session.
+     */
+    public function store(Request $request)
     {
-        // Only admin or order owner can view
-        if (auth()->user()->role !== 'admin' && $order->user_id !== auth()->id()) {
-            abort(403);
+        $cart = session()->get('cart', []);
+
+        if (empty($cart)) {
+            return redirect()->route('cart.index')->with('error', 'Your procurement cart is empty.');
         }
 
-        $order->load('items.product', 'user');
-        return view('orders.show', compact('order'));
+        // Calculate total cost of the items in the cart
+        $total = 0;
+        $items = [];
+        foreach ($cart as $productId => $item) {
+            $itemTotal = ($item['price'] ?? 0) * ($item['quantity'] ?? 1);
+            $total += $itemTotal;
+            
+            $items[] = [
+                'name'     => $item['name'],
+                'quantity' => $item['quantity'],
+                'price'    => $item['price']
+            ];
+        }
+
+        // Create a structured simulated order
+        $newOrder = [
+            'id'         => rand(100000, 999999), // Generate a random order number
+            'created_at' => now()->format('Y-m-d H:i'),
+            'status'     => 'pending', // Default status for fresh checkouts
+            'items'      => $items,
+            'total'      => $total
+        ];
+
+        // Retrieve existing order history, add the new order, and save back to session
+        $ordersHistory = session()->get('orders_history', []);
+        $ordersHistory[] = $newOrder;
+        session()->put('orders_history', $ordersHistory);
+
+        // Clear the cart session since it has successfully transitioned to an order
+        session()->forget('cart');
+
+        return redirect()->route('orders.index')->with('success', 'Procurement order placed successfully!');
     }
 
-    public function updateStatus(Request $request, Order $order)
+    /**
+     * Display the specified order details.
+     */
+    public function show($id)
     {
-        if (auth()->user()->role !== 'admin') {
-            abort(403);
+        // 1. Try finding the order in the Database
+        $order = Order::with(['user', 'items.product'])->find($id);
+
+        if ($order) {
+            return view('orders.show', compact('order'));
         }
 
-        $request->validate([
-            'status' => ['required', 'in:pending,confirmed,processing,shipped,delivered,cancelled'],
-        ]);
+        // 2. Fallback: Search inside session orders if using simulated orders
+        $sessionOrders = session()->get('orders_history', []);
+        $foundOrder = collect($sessionOrders)->firstWhere('id', (int) $id);
 
-        $order->update(['status' => $request->status]);
+        if ($foundOrder) {
+            // Convert array to object for uniform view rendering
+            $order = (object) $foundOrder;
+            return view('orders.show', compact('order'));
+        }
 
-        return back()->with('success', 'Order status updated!');
+        // 3. If order not found in DB or Session
+        return redirect()->route('orders.index')->with('error', 'Order not found.');
     }
 }

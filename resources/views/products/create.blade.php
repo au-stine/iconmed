@@ -1,102 +1,96 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            ➕ Add New Product
-        </h2>
-    </x-slot>
+@extends('layouts.app')
 
-    <div class="py-12">
-        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
-                <form method="POST" action="{{ route('products.store') }}" enctype="multipart/form-data">
-                    @csrf
+@section('content')
+<div class="orders-header">
+    <div class="orders-title">
+        <h1>Add New Medical Supply</h1>
+        <p>Register a new clinical instrument or consumable batch into the enterprise catalog.</p>
+    </div>
+    <a href="{{ route('products.index') }}" class="browse-btn" style="background: var(--surface0); color: var(--text);">
+        ↩ Back to Catalog
+    </a>
+</div>
 
-                    <div class="grid grid-cols-1 gap-6">
+<div class="order-card" style="max-width: 800px; margin: 20px auto 0 auto; padding: 30px;">
+    
+    @if ($errors->any())
+        <div style="background: rgba(243, 139, 168, 0.15); border-left: 4px solid var(--red); padding: 12px; border-radius: 6px; margin-bottom: 24px;">
+            <p style="color: var(--red); font-weight: bold; margin-bottom: 6px; font-size: 14px;">Please correct the errors below:</p>
+            <ul style="color: var(--text); font-size: 13px; padding-left: 20px; margin: 0;">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 
-                        <!-- Name -->
-                        <div>
-                            <x-input-label for="name" :value="__('Product Name')" />
-                            <x-text-input id="name" name="name" type="text"
-                                class="block mt-1 w-full" :value="old('name')" required />
-                            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-                        </div>
+    <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data" style="display: flex; flex-direction: column; gap: 20px;">
+        @csrf
 
-                        <!-- Category -->
-                        <div>
-                            <x-input-label for="category" :value="__('Category')" />
-                            <select id="category" name="category"
-                                class="block mt-1 w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 rounded-md shadow-sm">
-                                <option value="Surgical Equipment">Surgical Equipment</option>
-                                <option value="Diagnostic Tools">Diagnostic Tools</option>
-                                <option value="PPE">PPE</option>
-                                <option value="Laboratory">Laboratory</option>
-                                <option value="Mobility Aids">Mobility Aids</option>
-                                <option value="First Aid">First Aid</option>
-                                <option value="Monitoring Equipment">Monitoring Equipment</option>
-                                <option value="Other">Other</option>
-                            </select>
-                            <x-input-error :messages="$errors->get('category')" class="mt-2" />
-                        </div>
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 8px;">
+                <label style="color: var(--subtext); font-size: 13px; font-weight: 600;">Product Name *</label>
+                <input type="text" name="name" value="{{ old('name') }}" required placeholder="e.g., Clinical Nitrile Gloves" 
+                       style="background: var(--base); border: 1px solid var(--surface0); color: var(--text); padding: 12px; border-radius: 8px; font-family: var(--font); font-size: 13px;">
+            </div>
 
-                        <!-- Description -->
-                        <div>
-                            <x-input-label for="description" :value="__('Description')" />
-                            <textarea id="description" name="description" rows="4"
-                                class="block mt-1 w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 rounded-md shadow-sm">{{ old('description') }}</textarea>
-                            <x-input-error :messages="$errors->get('description')" class="mt-2" />
-                        </div>
-
-                        <!-- Prices -->
-                        <div class="grid grid-cols-3 gap-4">
-                            <div>
-                                <x-input-label for="price_personal" :value="__('Personal Price (KES)')" />
-                                <x-text-input id="price_personal" name="price_personal" type="number"
-                                    step="0.01" class="block mt-1 w-full" :value="old('price_personal')" required />
-                                <x-input-error :messages="$errors->get('price_personal')" class="mt-2" />
-                            </div>
-                            <div>
-                                <x-input-label for="price_retailer" :value="__('Retailer Price (KES)')" />
-                                <x-text-input id="price_retailer" name="price_retailer" type="number"
-                                    step="0.01" class="block mt-1 w-full" :value="old('price_retailer')" required />
-                                <x-input-error :messages="$errors->get('price_retailer')" class="mt-2" />
-                            </div>
-                            <div>
-                                <x-input-label for="price_hospital" :value="__('Hospital Price (KES)')" />
-                                <x-text-input id="price_hospital" name="price_hospital" type="number"
-                                    step="0.01" class="block mt-1 w-full" :value="old('price_hospital')" required />
-                                <x-input-error :messages="$errors->get('price_hospital')" class="mt-2" />
-                            </div>
-                        </div>
-
-                        <!-- Stock -->
-                        <div>
-                            <x-input-label for="stock" :value="__('Stock Quantity')" />
-                            <x-text-input id="stock" name="stock" type="number"
-                                class="block mt-1 w-full" :value="old('stock', 0)" required />
-                            <x-input-error :messages="$errors->get('stock')" class="mt-2" />
-                        </div>
-
-                        <!-- Image -->
-                        <div>
-                            <x-input-label for="image" :value="__('Product Image (optional)')" />
-                            <input id="image" name="image" type="file" accept="image/*"
-                                class="block mt-1 w-full text-gray-500 dark:text-gray-400" />
-                            <x-input-error :messages="$errors->get('image')" class="mt-2" />
-                        </div>
-
-                    </div>
-
-                    <div class="flex justify-end gap-4 mt-6">
-                        <a href="{{ route('products.index') }}"
-                            class="bg-gray-200 text-gray-700 px-6 py-2 rounded-lg hover:bg-gray-300">
-                            Cancel
-                        </a>
-                        <x-primary-button>
-                            Add Product
-                        </x-primary-button>
-                    </div>
-                </form>
+            <div style="flex: 1; min-width: 280px; display: flex; flex-direction: column; gap: 8px;">
+                <label style="color: var(--subtext); font-size: 13px; font-weight: 600;">Classification Category *</label>
+                <select name="category" required 
+                        style="background: var(--base); border: 1px solid var(--surface0); color: var(--text); padding: 12px; border-radius: 8px; font-family: var(--font); font-size: 13px; cursor: pointer;">
+                    <option value="" disabled selected>Select Classification</option>
+                    <option value="Surgical Equipment" {{ old('category') == 'Surgical Equipment' ? 'selected' : '' }}>Surgical Equipment</option>
+                    <option value="Laboratory" {{ old('category') == 'Laboratory' ? 'selected' : '' }}>Laboratory</option>
+                    <option value="Diagnostics" {{ old('category') == 'Diagnostics' ? 'selected' : '' }}>Diagnostics</option>
+                    <option value="Consumables" {{ old('category') == 'Consumables' ? 'selected' : '' }}>Consumables</option>
+                </select>
             </div>
         </div>
-    </div>
-</x-app-layout>
+
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            <label style="color: var(--subtext); font-size: 13px; font-weight: 600;">Technical Description</label>
+            <textarea name="description" rows="4" placeholder="Enter detailed technical specifications, certifications, standards, or general use cases..." 
+                      style="background: var(--base); border: 1px solid var(--surface0); color: var(--text); padding: 12px; border-radius: 8px; font-family: var(--font); font-size: 13px; resize: vertical;">{{ old('description') }}</textarea>
+        </div>
+
+        <div style="display: flex; gap: 16px; flex-wrap: wrap; background: var(--crust); padding: 16px; border-radius: 8px; border: 1px solid var(--surface0);">
+            <div style="flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 8px;">
+                <label style="color: var(--subtext); font-size: 13px; font-weight: 600;">Personal Price (KES) *</label>
+                <input type="number" step="0.01" name="price_personal" value="{{ old('price_personal') }}" required placeholder="0.00" 
+                       style="background: var(--base); border: 1px solid var(--surface0); color: var(--text); padding: 12px; border-radius: 8px; font-family: var(--font); font-size: 13px;">
+            </div>
+
+            <div style="flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 8px;">
+                <label style="color: var(--subtext); font-size: 13px; font-weight: 600;">Retailer Price (KES) *</label>
+                <input type="number" step="0.01" name="price_retailer" value="{{ old('price_retailer') }}" required placeholder="0.00" 
+                       style="background: var(--base); border: 1px solid var(--surface0); color: var(--text); padding: 12px; border-radius: 8px; font-family: var(--font); font-size: 13px;">
+            </div>
+
+            <div style="flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 8px;">
+                <label style="color: var(--subtext); font-size: 13px; font-weight: 600;">Hospital Price (KES) *</label>
+                <input type="number" step="0.01" name="price_hospital" value="{{ old('price_hospital') }}" required placeholder="0.00" 
+                       style="background: var(--base); border: 1px solid var(--surface0); color: var(--text); padding: 12px; border-radius: 8px; font-family: var(--font); font-size: 13px;">
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+            <div style="flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 8px;">
+                <label style="color: var(--subtext); font-size: 13px; font-weight: 600;">Stock Quantity *</label>
+                <input type="number" name="stock" value="{{ old('stock', 0) }}" required min="0" placeholder="0" 
+                       style="background: var(--base); border: 1px solid var(--surface0); color: var(--text); padding: 12px; border-radius: 8px; font-family: var(--font); font-size: 13px;">
+            </div>
+
+            <div style="flex: 2; min-width: 280px; display: flex; flex-direction: column; gap: 8px;">
+                <label style="color: var(--subtext); font-size: 13px; font-weight: 600;">Product Image</label>
+                <input type="file" name="image" accept="image/*" 
+                       style="background: var(--base); border: 1px solid var(--surface0); color: var(--subtext); padding: 9px; border-radius: 8px; font-family: var(--font); font-size: 13px;">
+                <small style="color: var(--overlay1); font-size: 11px;">PNG, JPG or JPEG. Max size: 2MB.</small>
+            </div>
+        </div>
+
+        <button type="submit" class="browse-btn" style="width: 100%; justify-content: center; border: none; cursor: pointer; padding: 14px; font-size: 14px; margin-top: 10px; background: var(--mauve); color: var(--crust);">
+            💾 Save Product & Add to Catalog
+        </button>
+    </form>
+</div>
+@endsection

@@ -1,81 +1,461 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            📦 {{ auth()->user()->role === 'admin' ? 'All Orders' : 'My Orders' }}
-        </h2>
-    </x-slot>
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{{ config('app.name', 'IconMed Supplies') }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    <div class="py-12">
-        <div class="max-w-6xl mx-auto sm:px-6 lg:px-8">
-            @if($orders->isEmpty())
-                <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-12 text-center">
-                    <p class="text-6xl mb-4">📦</p>
-                    <p class="text-gray-500 text-lg">No orders yet.</p>
-                    <a href="{{ route('products.index') }}"
-                        class="mt-4 inline-block bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700">
-                        Start Shopping
-                    </a>
-                </div>
-            @else
-                <div class="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
-                    <table class="w-full text-sm text-left">
-                        <thead class="text-gray-500 border-b dark:border-gray-700 bg-gray-50 dark:bg-gray-900">
-                            <tr>
-                                <th class="px-6 py-4">Order #</th>
-                                @if(auth()->user()->role === 'admin')
-                                    <th class="px-6 py-4">Customer</th>
-                                @endif
-                                <th class="px-6 py-4">Date</th>
-                                <th class="px-6 py-4">Items</th>
-                                <th class="px-6 py-4">Total</th>
-                                <th class="px-6 py-4">Payment</th>
-                                <th class="px-6 py-4">Status</th>
-                                <th class="px-6 py-4">Action</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach($orders as $order)
-                                <tr class="border-b dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700">
-                                    <td class="px-6 py-4 font-semibold text-indigo-600">
-                                        {{ $order->order_number }}
-                                    </td>
-                                    @if(auth()->user()->role === 'admin')
-                                        <td class="px-6 py-4 text-gray-800 dark:text-gray-200">
-                                            {{ $order->user->name }}
-                                            <span class="text-xs text-gray-500 block">{{ $order->user->role }}</span>
-                                        </td>
-                                    @endif
-                                    <td class="px-6 py-4 text-gray-600 dark:text-gray-400">
-                                        {{ $order->created_at->format('M d, Y') }}
-                                    </td>
-                                    <td class="px-6 py-4 text-gray-600 dark:text-gray-400">
-                                        {{ $order->items->count() }} item(s)
-                                    </td>
-                                    <td class="px-6 py-4 font-semibold text-gray-800 dark:text-gray-200">
-                                        KES {{ number_format($order->total, 2) }}
-                                    </td>
-                                    <td class="px-6 py-4 text-gray-600 dark:text-gray-400">
-                                        {{ ucfirst(str_replace('_', ' ', $order->payment_method)) }}
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        <span class="px-2 py-1 rounded-full text-xs font-semibold
-                                            bg-{{ $order->statusColor() }}-100
-                                            text-{{ $order->statusColor() }}-700">
-                                            {{ ucfirst($order->status) }}
-                                        </span>
-                                    </td>
-                                    <td class="px-6 py-4">
-                                        <a href="{{ route('orders.show', $order) }}"
-                                            class="text-indigo-600 hover:underline">
-                                            View →
-                                        </a>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
+        :root {
+            --base:     #1E1E2E;
+            --mantle:   #181825;
+            --crust:    #11111B;
+            --surface0: #313244;
+            --surface1: #45475A;
+            --surface2: #585B70;
+            --text:     #CDD6F4;
+            --subtext:  #A6ADC8;
+            --mauve:    #CBA6F7;
+            --blue:     #89B4FA;
+            --green:    #A6E3A1;
+            --red:      #F38BA8;
+            --yellow:   #F9E2AF;
+            --peach:    #FAB387;
+            --teal:     #94E2D5;
+            --font: 'Inter', system-ui, sans-serif;
+        }
+
+        html, body { height: 100%; font-family: var(--font); background: var(--base); color: var(--text); -webkit-font-smoothing: antialiased; }
+
+        /* ── LAYOUT ── */
+        .app-layout { display: flex; min-height: 100vh; }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            width: 240px; flex-shrink: 0;
+            background: var(--crust);
+            display: flex; flex-direction: column;
+            position: fixed; top: 0; left: 0; bottom: 0;
+            z-index: 50; border-right: 1px solid var(--surface0);
+        }
+
+        .sidebar-brand {
+            padding: 0;
+            background: transparent;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 1px solid var(--surface0);
+        }
+        
+        .sidebar-logo {
+            width: 100%;
+            height: auto;
+            max-height: 70px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .sidebar-user {
+            padding: 14px 20px;
+            border-bottom: 1px solid var(--surface0);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .user-avatar {
+            width: 36px; height: 36px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--mauve), var(--blue));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 14px; font-weight: 700; color: var(--crust);
+            flex-shrink: 0;
+        }
+        .user-name { font-size: 13px; font-weight: 600; color: var(--text); }
+        .user-role { font-size: 11px; color: var(--subtext); margin-top: 2px; }
+
+        .sidebar-nav { flex: 1; padding: 16px 12px; overflow-y: auto; }
+        .nav-section-title {
+            font-size: 10px; font-weight: 700; color: var(--surface2);
+            letter-spacing: 1.2px; text-transform: uppercase;
+            padding: 0 8px; margin-bottom: 8px; margin-top: 16px;
+        }
+        .nav-section-title:first-child { margin-top: 0; }
+
+        .nav-item {
+            display: flex; align-items: center; gap: 10px;
+            padding: 9px 12px; border-radius: 8px;
+            text-decoration: none; color: var(--subtext);
+            font-size: 13px; font-weight: 500;
+            transition: background .15s, color .15s;
+            margin-bottom: 2px;
+        }
+        .nav-item:hover { background: var(--surface0); color: var(--text); }
+        .nav-item.active { background: var(--surface0); color: var(--mauve); font-weight: 600; }
+        .nav-item.active .nav-icon { color: var(--mauve); }
+        .nav-icon { font-size: 16px; width: 20px; text-align: center; flex-shrink: 0; }
+
+        .sidebar-footer {
+            padding: 12px;
+            border-top: 1px solid var(--surface0);
+        }
+        .logout-btn {
+            display: flex; align-items: center; gap: 10px;
+            padding: 9px 12px; border-radius: 8px;
+            color: var(--red); font-size: 13px; font-weight: 500;
+            text-decoration: none; width: 100%;
+            background: transparent; border: none; cursor: pointer;
+            transition: background .15s;
+        }
+        .logout-btn:hover { background: rgba(243,139,168,.1); }
+
+        /* ── MAIN CONTENT ── */
+        .main-content { margin-left: 240px; flex: 1; min-height: 100vh; display: flex; flex-direction: column; }
+
+        /* ── TOP BAR ── */
+        .topbar {
+            background: var(--mantle);
+            border-bottom: 1px solid var(--surface0);
+            padding: 0 28px; height: 60px;
+            display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 40;
+        }
+        .topbar-left { display: flex; align-items: center; gap: 16px; }
+        .topbar-title { font-size: 16px; font-weight: 700; color: var(--text); }
+        .topbar-right { display: flex; align-items: center; gap: 12px; }
+        .topbar-icon {
+            width: 36px; height: 36px; border-radius: 8px;
+            background: var(--surface0);
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; font-size: 16px; color: var(--subtext);
+            text-decoration: none; transition: background .15s;
+        }
+        .topbar-icon:hover { background: var(--surface1); color: var(--text); }
+
+        /* ── PAGE CONTENT ── */
+        .page-content { padding: 28px; flex: 1; display: flex; flex-direction: column; gap: 24px; }
+
+        /* ── PAGE HEADER ── */
+        .orders-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .orders-title h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .orders-title p {
+            font-size: 13px;
+            color: var(--subtext);
+        }
+
+        /* ── SUCCESS TOAST/ALERT ── */
+        .alert-success {
+            background: rgba(166, 227, 161, 0.1);
+            border: 1px solid var(--green);
+            color: var(--green);
+            padding: 14px 20px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ── ORDERS TABLE / LIST ── */
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .order-card {
+            background: var(--mantle);
+            border: 1px solid var(--surface0);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: border-color 0.15s;
+        }
+        .order-card:hover {
+            border-color: var(--surface1);
+        }
+        .order-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--surface0);
+            padding-bottom: 14px;
+        }
+        .order-id {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .order-date {
+            font-size: 12px;
+            color: var(--subtext);
+        }
+        .order-status {
+            background: rgba(249, 226, 175, 0.1);
+            color: var(--yellow);
+            border: 1px solid rgba(249, 226, 175, 0.2);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+        .order-status.delivered {
+            background: rgba(166, 227, 161, 0.1);
+            color: var(--green);
+            border-color: rgba(166, 227, 161, 0.2);
+        }
+        .order-items-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .order-item-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+        .order-item-name {
+            color: var(--text);
+        }
+        .order-item-qty {
+            color: var(--subtext);
+            margin-left: 8px;
+        }
+        .order-item-price {
+            color: var(--subtext);
+            font-weight: 600;
+        }
+        .order-total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--surface0);
+            padding-top: 14px;
+            font-weight: 700;
+        }
+        .order-total-label {
+            font-size: 13px;
+            color: var(--text);
+        }
+        .order-total-amount {
+            font-size: 15px;
+            color: var(--green);
+        }
+
+        /* ── EMPTY STATE ── */
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            background: var(--mantle);
+            border: 1px dashed var(--surface1);
+            border-radius: 16px;
+            color: var(--subtext);
+            max-width: 600px;
+            margin: 40px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+        .empty-icon {
+            font-size: 48px;
+            background: rgba(203, 166, 247, 0.1);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--mauve);
+            margin-bottom: 8px;
+        }
+        .empty-state h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text);
+        }
+        .empty-state p {
+            font-size: 13px;
+            max-width: 400px;
+            line-height: 1.5;
+        }
+        .browse-btn {
+            background: var(--mauve);
+            color: var(--crust);
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: opacity 0.15s;
+            margin-top: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .browse-btn:hover {
+            opacity: 0.9;
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: var(--mantle); }
+        ::-webkit-scrollbar-thumb { background: var(--surface1); border-radius: 3px; }
+
+        @media (max-width: 768px) {
+            .sidebar { transform: translateX(-100%); }
+            .main-content { margin-left: 0; }
+        }
+    </style>
+    @stack('styles')
+</head>
+<body>
+<div class="app-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <img class="sidebar-logo" src="/images/logo.png" alt="IconMed Supplies Logo">
+        </div>
+
+        <div class="sidebar-user">
+            <div class="user-avatar">{{ substr(auth()->user()->name ?? 'U', 0, 1) }}</div>
+            <div>
+                <div class="user-name">{{ auth()->user()->name ?? 'User' }}</div>
+                <div class="user-role">{{ ucfirst(auth()->user()->role ?? 'user') }}</div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-title">Main</div>
+            <a href="{{ route('dashboard') }}" class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+                <span class="nav-icon">⊞</span> Dashboard
+            </a>
+            <a href="{{ route('products.index') }}" class="nav-item {{ request()->routeIs('products.*') ? 'active' : '' }}">
+                <span class="nav-icon">🩺</span> Products
+            </a>
+            <a href="{{ route('cart.index') }}" class="nav-item {{ request()->routeIs('cart.*') ? 'active' : '' }}">
+                <span class="nav-icon">🛒</span> Cart
+            </a>
+            <a href="{{ route('orders.index') }}" class="nav-item {{ request()->routeIs('orders.*') ? 'active' : '' }}">
+                <span class="nav-icon">📦</span> Orders
+            </a>
+
+            <div class="nav-section-title">Tools</div>
+            <a href="{{ route('bot.index') }}" class="nav-item {{ request()->routeIs('bot.*') ? 'active' : '' }}">
+                <span class="nav-icon">🤖</span> MediBot AI
+            </a>
+            <a href="{{ route('profile.edit') }}" class="nav-item {{ request()->routeIs('profile.*') ? 'active' : '' }}">
+                <span class="nav-icon">👤</span> Profile
+            </a>
+
+            @if(auth()->user() && auth()->user()->role === 'admin')
+            <div class="nav-section-title">Admin</div>
+            <a href="{{ route('products.create') }}" class="nav-item {{ request()->routeIs('products.create') ? 'active' : '' }}">
+                <span class="nav-icon">➕</span> Add Product
+            </a>
+            @endif
+        </nav>
+
+        <div class="sidebar-footer">
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="logout-btn">
+                    <span>🚪</span> Logout
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <div class="main-content">
+        <div class="topbar">
+            <div class="topbar-left">
+                <div class="topbar-title">Procurement Order History</div>
+            </div>
+            <div class="topbar-right">
+                <a href="{{ route('cart.index') }}" class="topbar-icon">🛒</a>
+                <a href="{{ route('bot.index') }}" class="topbar-icon">🤖</a>
+                <a href="{{ route('profile.edit') }}" class="topbar-icon">👤</a>
+            </div>
+        </div>
+
+        <main class="page-content">
+
+            @if(session('success'))
+                <div class="alert-success">
+                    <span>🎉</span> {{ session('success') }}
                 </div>
             @endif
-        </div>
+
+            <div class="orders-header">
+                <div class="orders-title">
+                    <h1>Order History</h1>
+                    <p>Monitor current order workflows, processing queues, and fulfillment timelines.</p>
+                </div>
+            </div>
+
+            @if(isset($orders) && count($orders) > 0)
+                <div class="orders-list">
+                    @foreach($orders as $order)
+                        <div class="order-card">
+                            <div class="order-card-meta">
+                                <div>
+                                    <span class="order-id">Order #{{ $order['id'] ?? 'N/A' }}</span>
+                                    <div class="order-date" style="margin-top: 4px;">Placed on: {{ $order['created_at'] ?? 'N/A' }}</div>
+                                </div>
+                                <span class="order-status {{ $order['status'] === 'delivered' ? 'delivered' : '' }}">
+                                    ● {{ $order['status'] ?? 'pending' }}
+                                </span>
+                            </div>
+                            
+                            <div class="order-items-grid">
+                                @foreach($order['items'] ?? [] as $item)
+                                    <div class="order-item-row">
+                                        <span class="order-item-name">
+                                            {{ $item['name'] }}
+                                            <span class="order-item-qty">x{{ $item['quantity'] }}</span>
+                                        </span>
+                                        <span class="order-item-price">KES {{ number_format($item['price'] * $item['quantity'], 2) }}</span>
+                                    </div>
+                                @endforeach
+                            </div>
+
+                            <div class="order-total-row">
+                                <span class="order-total-label">Fulfillment Total:</span>
+                                <span class="order-total-amount">KES {{ number_format($order['total'] ?? 0, 2) }}</span>
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @else
+                <div class="empty-state">
+                    <div class="empty-icon">📦</div>
+                    <h3>No orders found</h3>
+                    <p>There are no past or pending orders recorded on this account session profile yet.</p>
+                    <a href="{{ route('products.index') }}" class="browse-btn">
+                        Browse Supplies Catalog ➔
+                    </a>
+                </div>
+            @endif
+
+        </main>
     </div>
-</x-app-layout>
+</div>
+
+@stack('scripts')
+</body>
+</html>
