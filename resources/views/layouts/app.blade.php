@@ -7,6 +7,10 @@
     <title>{{ config('app.name', 'IconMed Supplies') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    {{-- Loaded before the block below so the Catppuccin rules win over Tailwind preflight. --}}
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
