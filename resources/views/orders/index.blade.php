@@ -7,27 +7,11 @@
     <title>{{ config('app.name', 'IconMed Supplies') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    @include("partials.theme-script")
+    @include("partials.theme-tokens")
+
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        :root {
-            --base:     #1E1E2E;
-            --mantle:   #181825;
-            --crust:    #11111B;
-            --surface0: #313244;
-            --surface1: #45475A;
-            --surface2: #585B70;
-            --text:     #CDD6F4;
-            --subtext:  #A6ADC8;
-            --mauve:    #CBA6F7;
-            --blue:     #89B4FA;
-            --green:    #A6E3A1;
-            --red:      #F38BA8;
-            --yellow:   #F9E2AF;
-            --peach:    #FAB387;
-            --teal:     #94E2D5;
-            --font: 'Inter', system-ui, sans-serif;
-        }
 
         html, body { height: 100%; font-family: var(--font); background: var(--base); color: var(--text); -webkit-font-smoothing: antialiased; }
 
@@ -109,7 +93,7 @@
             background: transparent; border: none; cursor: pointer;
             transition: background .15s;
         }
-        .logout-btn:hover { background: rgba(243,139,168,.1); }
+        .logout-btn:hover { background: var(--red-soft); }
 
         /* ── MAIN CONTENT ── */
         .main-content { margin-left: 240px; flex: 1; min-height: 100vh; display: flex; flex-direction: column; }
@@ -157,7 +141,7 @@
 
         /* ── SUCCESS TOAST/ALERT ── */
         .alert-success {
-            background: rgba(166, 227, 161, 0.1);
+            background: var(--green-soft);
             border: 1px solid var(--green);
             color: var(--green);
             padding: 14px 20px;
@@ -205,9 +189,9 @@
             color: var(--subtext);
         }
         .order-status {
-            background: rgba(249, 226, 175, 0.1);
+            background: var(--yellow-soft);
             color: var(--yellow);
-            border: 1px solid rgba(249, 226, 175, 0.2);
+            border: 1px solid var(--yellow-soft);
             font-size: 11px;
             font-weight: 700;
             padding: 4px 10px;
@@ -215,9 +199,9 @@
             text-transform: uppercase;
         }
         .order-status.delivered {
-            background: rgba(166, 227, 161, 0.1);
+            background: var(--green-soft);
             color: var(--green);
-            border-color: rgba(166, 227, 161, 0.2);
+            border-color: var(--green-soft);
         }
         .order-items-grid {
             display: flex;
@@ -274,7 +258,7 @@
         }
         .empty-icon {
             font-size: 48px;
-            background: rgba(203, 166, 247, 0.1);
+            background: var(--mauve-soft);
             width: 80px;
             height: 80px;
             border-radius: 50%;
@@ -387,6 +371,7 @@
                 <div class="topbar-title">Procurement Order History</div>
             </div>
             <div class="topbar-right">
+                @include("partials.theme-switch")
                 <a href="{{ route('cart.index') }}" class="topbar-icon"><x-icon name="cart" /></a>
                 <a href="{{ route('bot.index') }}" class="topbar-icon"><x-icon name="bot" /></a>
                 <a href="{{ route('profile.edit') }}" class="topbar-icon"><x-icon name="user" /></a>

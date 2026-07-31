@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="dark">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,27 +11,13 @@
     {{-- Loaded before the block below so the Catppuccin rules win over Tailwind preflight. --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
+    @include("partials.theme-script")
+
+    @include("partials.theme-tokens")
+
+
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-        :root {
-            --base:     #1E1E2E;
-            --mantle:   #181825;
-            --crust:    #11111B;
-            --surface0: #313244;
-            --surface1: #45475A;
-            --surface2: #585B70;
-            --text:     #CDD6F4;
-            --subtext:  #A6ADC8;
-            --mauve:    #CBA6F7;
-            --blue:     #89B4FA;
-            --green:    #A6E3A1;
-            --red:      #F38BA8;
-            --yellow:   #F9E2AF;
-            --peach:    #FAB387;
-            --teal:     #94E2D5;
-            --font: 'Inter', system-ui, sans-serif;
-        }
 
         html, body { height: 100%; font-family: var(--font); background: var(--base); color: var(--text); -webkit-font-smoothing: antialiased; }
 
@@ -125,7 +111,7 @@
             background: transparent; border: none; cursor: pointer;
             transition: background .15s;
         }
-        .logout-btn:hover { background: rgba(243,139,168,.1); }
+        .logout-btn:hover { background: var(--red-soft); }
 
         /* ── MAIN CONTENT ── */
         .main-content { margin-left: 240px; flex: 1; min-height: 100vh; display: flex; flex-direction: column; }
@@ -178,12 +164,12 @@
             padding: 3px 10px; border-radius: 100px;
             font-size: 11px; font-weight: 600;
         }
-        .badge-mauve { background: rgba(203,166,247,.15); color: var(--mauve); }
-        .badge-green { background: rgba(166,227,161,.15); color: var(--green); }
-        .badge-red   { background: rgba(243,139,168,.15); color: var(--red); }
-        .badge-blue  { background: rgba(137,180,250,.15); color: var(--blue); }
-        .badge-yellow { background: rgba(249,226,175,.15); color: var(--yellow); }
-        .badge-peach { background: rgba(250,179,135,.15); color: var(--peach); }
+        .badge-mauve { background: var(--mauve-soft); color: var(--mauve); }
+        .badge-green { background: var(--green-soft); color: var(--green); }
+        .badge-red   { background: var(--red-soft); color: var(--red); }
+        .badge-blue  { background: var(--blue-soft); color: var(--blue); }
+        .badge-yellow { background: var(--yellow-soft); color: var(--yellow); }
+        .badge-peach { background: var(--peach-soft); color: var(--peach); }
 
         /* ── BUTTONS ── */
         .btn {
@@ -195,8 +181,8 @@
         .btn:hover { opacity: .85; }
         .btn-mauve { background: var(--mauve); color: var(--crust); }
         .btn-surface { background: var(--surface0); color: var(--text); }
-        .btn-red { background: rgba(243,139,168,.2); color: var(--red); }
-        .btn-green { background: rgba(166,227,161,.2); color: var(--green); }
+        .btn-red { background: var(--red-soft); color: var(--red); }
+        .btn-green { background: var(--green-soft); color: var(--green); }
 
         /* ── TABLE ── */
         .table-wrap { overflow-x: auto; }
@@ -221,8 +207,8 @@
 
         /* ── ALERTS ── */
         .alert { padding: 12px 16px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
-        .alert-success { background: rgba(166,227,161,.1); border: 1px solid rgba(166,227,161,.3); color: var(--green); }
-        .alert-error { background: rgba(243,139,168,.1); border: 1px solid rgba(243,139,168,.3); color: var(--red); }
+        .alert-success { background: var(--green-soft); border: 1px solid var(--green-soft); color: var(--green); }
+        .alert-error { background: var(--red-soft); border: 1px solid var(--red-soft); color: var(--red); }
 
         /* ── SCROLLBAR ── */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -301,6 +287,7 @@
                 @endisset
             </div>
             <div class="topbar-right">
+                @include("partials.theme-switch")
                 <a href="{{ route('cart.index') }}" class="topbar-icon"><x-icon name="cart" /></a>
                 <a href="{{ route('bot.index') }}" class="topbar-icon"><x-icon name="bot" /></a>
                 <a href="{{ route('profile.edit') }}" class="topbar-icon"><x-icon name="user" /></a>

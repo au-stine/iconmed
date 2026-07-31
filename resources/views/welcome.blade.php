@@ -6,29 +6,104 @@
     <title>IconMed Supplies — Medical Supplies Kenya</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    @include('partials.theme-script')
+
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+        /*
+            Marketing palette, kept separate from the app's Catppuccin tokens.
+
+            The old --navy served two incompatible roles: body text, and the
+            background of the inverted trust/CTA bands. A single value cannot
+            flip correctly for both, so it is split into --mkt-fg (text) and
+            --mkt-band-bg (bands). The bands and footer stay dark in BOTH
+            modes by design — they are contrast sections, not surfaces — which
+            is why their white overlay rgba()s need no dark variant.
+        */
         :root {
-            --navy:   #0A1628;
-            --teal:   #00A67E;
-            --teal-light: #00C896;
-            --white:  #FFFFFF;
-            --gray-50: #F8FAFC;
-            --gray-100: #F1F5F9;
-            --gray-500: #64748B;
-            --gray-700: #334155;
+            --mkt-bg:             #FFFFFF;
+            --mkt-surface:        #FFFFFF;
+            --mkt-surface-alt:    #F8FAFC;
+            --mkt-input:          #F1F5F9;
+            --mkt-border:         #E2E8F0;
+            --mkt-border-soft:    #F1F5F9;
+
+            --mkt-fg:             #0A1628;
+            --mkt-fg-body:        #334155;
+            --mkt-fg-muted:       #64748B;
+
+            --mkt-teal:           #00A67E;
+            --mkt-teal-light:     #00C896;
+
+            --mkt-solid-bg:       #0A1628;
+            --mkt-solid-bg-hover: #0F2040;
+            --mkt-solid-fg:       #FFFFFF;
+
+            --mkt-band-bg:        #0A1628;
+            --mkt-footer-bg:      #060E1C;
+
+            --mkt-success-bg:     #F0FDF4;
+            --mkt-success-border: #BBF7D0;
+            --mkt-success-fg:     #16A34A;
+
+            --mkt-hero-grad:      linear-gradient(135deg, #E8F5F0 0%, #F0F9FF 100%);
+            --mkt-why-grad:       linear-gradient(135deg, #F0FDF4, #E0F2FE);
+
+            --mkt-shadow-sm:      0 8px 24px rgba(0, 0, 0, .1);
+            --mkt-shadow-card:    0 8px 24px rgba(0, 0, 0, .08);
+            --mkt-shadow-hero:    0 24px 64px rgba(10, 22, 40, .12);
+            --mkt-shadow-teal:    0 4px 16px rgba(0, 166, 126, .3);
+
             --font: 'Inter', system-ui, sans-serif;
         }
 
+        html.dark {
+            --mkt-bg:             #11111B;
+            --mkt-surface:        #181825;
+            --mkt-surface-alt:    #1E1E2E;
+            --mkt-input:          #313244;
+            --mkt-border:         #313244;
+            --mkt-border-soft:    #262638;
+
+            --mkt-fg:             #CDD6F4;
+            --mkt-fg-body:        #BAC2DE;
+            --mkt-fg-muted:       #9399B2;
+
+            --mkt-teal:           #2BC9A8;
+            --mkt-teal-light:     #4FE0C0;
+
+            /* Navy-on-dark would vanish, so solid buttons become a neutral
+               raised surface rather than inverting to near-white. */
+            --mkt-solid-bg:       #313244;
+            --mkt-solid-bg-hover: #45475A;
+            --mkt-solid-fg:       #EFF1F5;
+
+            --mkt-band-bg:        #0C0C14;
+            --mkt-footer-bg:      #08080F;
+
+            --mkt-success-bg:     rgba(166, 227, 161, .12);
+            --mkt-success-border: rgba(166, 227, 161, .3);
+            --mkt-success-fg:     #A6E3A1;
+
+            --mkt-hero-grad:      linear-gradient(135deg, #1B2430 0%, #17202E 100%);
+            --mkt-why-grad:       linear-gradient(135deg, #182420, #16202C);
+
+            --mkt-shadow-sm:      0 8px 24px rgba(0, 0, 0, .45);
+            --mkt-shadow-card:    0 8px 24px rgba(0, 0, 0, .4);
+            --mkt-shadow-hero:    0 24px 64px rgba(0, 0, 0, .5);
+            --mkt-shadow-teal:    0 4px 16px rgba(43, 201, 168, .25);
+        }
+
         html { scroll-behavior: smooth; }
-        body { font-family: var(--font); color: var(--navy); background: var(--white); -webkit-font-smoothing: antialiased; }
+        body { font-family: var(--font); color: var(--mkt-fg); background: var(--mkt-bg); -webkit-font-smoothing: antialiased; }
 
         /* ── NAVBAR ── */
         .navbar {
             position: sticky; top: 0; z-index: 100;
-            background: var(--white);
-            border-bottom: 1px solid #E2E8F0;
+            background: var(--mkt-surface);
+            border-bottom: 1px solid var(--mkt-border);
             padding: 0 32px;
         }
         .nav-inner {
@@ -41,26 +116,26 @@
         }
         .nav-logo-icon {
             width: 36px; height: 36px;
-            background: var(--teal); border-radius: 8px;
+            background: var(--mkt-teal); border-radius: 8px;
             display: flex; align-items: center; justify-content: center;
             color: white; font-size: 18px; font-weight: 900;
         }
-        .nav-logo-text { font-size: 16px; font-weight: 800; color: var(--navy); }
-        .nav-logo-text span { color: var(--teal); }
+        .nav-logo-text { font-size: 16px; font-weight: 800; color: var(--mkt-fg); }
+        .nav-logo-text span { color: var(--mkt-teal); }
 
         .nav-search {
             flex: 1; max-width: 420px;
             display: flex; align-items: center;
-            background: var(--gray-100); border-radius: 8px;
+            background: var(--mkt-input); border-radius: 8px;
             padding: 0 16px; gap: 10px; height: 40px;
         }
         .nav-search input {
             border: none; background: transparent; outline: none;
-            font-size: 14px; color: var(--gray-700); width: 100%;
+            font-size: 14px; color: var(--mkt-fg-body); width: 100%;
         }
-        .nav-search input::placeholder { color: var(--gray-500); }
+        .nav-search input::placeholder { color: var(--mkt-fg-muted); }
         .search-btn {
-            background: var(--navy); color: white;
+            background: var(--mkt-solid-bg); color: var(--mkt-solid-fg);
             border: none; border-radius: 6px;
             padding: 8px 18px; font-size: 14px; font-weight: 600;
             cursor: pointer; flex-shrink: 0;
@@ -68,41 +143,41 @@
 
         .nav-links { display: flex; gap: 4px; margin-left: 8px; }
         .nav-links a {
-            text-decoration: none; color: var(--gray-700);
+            text-decoration: none; color: var(--mkt-fg-body);
             font-size: 14px; font-weight: 500;
             padding: 8px 12px; border-radius: 6px;
             transition: background .15s;
         }
-        .nav-links a:hover { background: var(--gray-100); }
+        .nav-links a:hover { background: var(--mkt-input); }
 
         .nav-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
         .btn-ghost {
-            text-decoration: none; color: var(--navy);
+            text-decoration: none; color: var(--mkt-fg);
             font-size: 14px; font-weight: 600;
             padding: 9px 20px; border-radius: 8px;
-            border: 1.5px solid #E2E8F0;
+            border: 1.5px solid var(--mkt-border);
             transition: border-color .15s;
         }
-        .btn-ghost:hover { border-color: var(--teal); color: var(--teal); }
+        .btn-ghost:hover { border-color: var(--mkt-teal); color: var(--mkt-teal); }
         .btn-primary {
-            text-decoration: none; background: var(--navy); color: white;
+            text-decoration: none; background: var(--mkt-solid-bg); color: var(--mkt-solid-fg);
             font-size: 14px; font-weight: 600;
             padding: 9px 20px; border-radius: 8px;
             transition: background .15s;
         }
-        .btn-primary:hover { background: #0F2040; }
+        .btn-primary:hover { background: var(--mkt-solid-bg-hover); }
         .btn-teal {
-            text-decoration: none; background: var(--teal); color: white;
+            text-decoration: none; background: var(--mkt-teal); color: white;
             font-size: 14px; font-weight: 700;
             padding: 9px 20px; border-radius: 8px;
             transition: background .15s;
         }
-        .btn-teal:hover { background: var(--teal-light); }
+        .btn-teal:hover { background: var(--mkt-teal-light); }
 
         /* ── SUB NAV ── */
         .subnav {
-            background: var(--white);
-            border-bottom: 1px solid #E2E8F0;
+            background: var(--mkt-surface);
+            border-bottom: 1px solid var(--mkt-border);
             padding: 0 32px;
         }
         .subnav-inner {
@@ -112,20 +187,20 @@
         }
         .subnav-left { display: flex; align-items: center; gap: 24px; }
         .subnav-left a {
-            text-decoration: none; color: var(--gray-700);
+            text-decoration: none; color: var(--mkt-fg-body);
             font-size: 13px; font-weight: 500;
             transition: color .15s;
         }
-        .subnav-left a:hover { color: var(--teal); }
+        .subnav-left a:hover { color: var(--mkt-teal); }
         .all-categories {
             display: flex; align-items: center; gap: 6px;
-            font-size: 13px; font-weight: 600; color: var(--navy);
+            font-size: 13px; font-weight: 600; color: var(--mkt-fg);
             cursor: pointer;
         }
 
         /* ── HERO ── */
         .hero {
-            background: var(--white);
+            background: var(--mkt-bg);
             padding: 64px 32px;
         }
         .hero-inner {
@@ -136,8 +211,8 @@
 
         .hero-badge {
             display: inline-flex; align-items: center; gap: 8px;
-            background: #F0FDF4; border: 1px solid #BBF7D0;
-            color: #16A34A; font-size: 12px; font-weight: 600;
+            background: var(--mkt-success-bg); border: 1px solid var(--mkt-success-border);
+            color: var(--mkt-success-fg); font-size: 12px; font-weight: 600;
             padding: 6px 14px; border-radius: 100px;
             margin-bottom: 24px;
         }
@@ -146,56 +221,56 @@
             font-size: clamp(36px, 4.5vw, 56px);
             font-weight: 900; line-height: 1.08;
             letter-spacing: -1.5px;
-            color: var(--navy);
+            color: var(--mkt-fg);
             margin-bottom: 20px;
         }
-        .hero-heading .accent { color: var(--teal); }
+        .hero-heading .accent { color: var(--mkt-teal); }
 
         .hero-subtext {
-            font-size: 16px; color: var(--gray-500);
+            font-size: 16px; color: var(--mkt-fg-muted);
             line-height: 1.7; margin-bottom: 36px;
             max-width: 480px;
         }
-        .hero-subtext strong { color: var(--navy); font-weight: 600; }
+        .hero-subtext strong { color: var(--mkt-fg); font-weight: 600; }
 
         .hero-actions { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
         .btn-hero-primary {
             display: inline-flex; align-items: center; gap: 8px;
-            background: var(--teal); color: white;
+            background: var(--mkt-teal); color: white;
             font-size: 15px; font-weight: 700;
             padding: 14px 28px; border-radius: 10px;
             text-decoration: none;
             transition: background .2s, transform .15s;
-            box-shadow: 0 4px 16px rgba(0,166,126,.3);
+            box-shadow: var(--mkt-shadow-teal);
         }
-        .btn-hero-primary:hover { background: var(--teal-light); transform: translateY(-1px); }
+        .btn-hero-primary:hover { background: var(--mkt-teal-light); transform: translateY(-1px); }
         .btn-hero-secondary {
             display: inline-flex; align-items: center; gap: 8px;
-            background: var(--navy); color: white;
+            background: var(--mkt-solid-bg); color: var(--mkt-solid-fg);
             font-size: 15px; font-weight: 700;
             padding: 14px 28px; border-radius: 10px;
             text-decoration: none;
             transition: background .2s;
         }
-        .btn-hero-secondary:hover { background: #0F2040; }
+        .btn-hero-secondary:hover { background: var(--mkt-solid-bg-hover); }
         .same-day {
             display: flex; align-items: center; gap: 6px;
-            font-size: 13px; color: var(--teal); font-weight: 600;
+            font-size: 13px; color: var(--mkt-teal); font-weight: 600;
         }
 
         .hero-stats { display: flex; gap: 40px; }
         .stat-item { }
-        .stat-number { font-size: 32px; font-weight: 900; color: var(--navy); letter-spacing: -1px; }
-        .stat-number span { color: var(--teal); }
-        .stat-label { font-size: 13px; color: var(--gray-500); font-weight: 500; margin-top: 2px; }
+        .stat-number { font-size: 32px; font-weight: 900; color: var(--mkt-fg); letter-spacing: -1px; }
+        .stat-number span { color: var(--mkt-teal); }
+        .stat-label { font-size: 13px; color: var(--mkt-fg-muted); font-weight: 500; margin-top: 2px; }
 
         /* ── HERO IMAGE ── */
         .hero-visual { position: relative; }
         .hero-img-wrapper {
             border-radius: 20px; overflow: hidden;
             height: 480px; position: relative;
-            background: linear-gradient(135deg, #E8F5F0 0%, #F0F9FF 100%);
-            box-shadow: 0 24px 64px rgba(10,22,40,.12);
+            background: var(--mkt-hero-grad);
+            box-shadow: var(--mkt-shadow-hero);
         }
         .hero-img-placeholder {
             width: 100%; height: 100%;
@@ -204,34 +279,34 @@
             gap: 16px;
         }
         .hospital-svg { font-size: 80px; }
-        .hero-img-text { font-size: 14px; color: var(--gray-500); font-weight: 500; }
+        .hero-img-text { font-size: 14px; color: var(--mkt-fg-muted); font-weight: 500; }
 
         .trust-badge {
             position: absolute; top: 24px; right: 24px;
-            background: white; border-radius: 12px;
-            padding: 14px 18px; box-shadow: 0 8px 24px rgba(0,0,0,.1);
+            background: var(--mkt-surface); border-radius: 12px;
+            padding: 14px 18px; box-shadow: var(--mkt-shadow-sm);
             text-align: center;
         }
-        .trust-badge-label { font-size: 10px; font-weight: 700; color: var(--gray-500); letter-spacing: 1px; text-transform: uppercase; }
-        .trust-badge-number { font-size: 28px; font-weight: 900; color: var(--navy); }
-        .trust-badge-sub { font-size: 12px; color: var(--gray-500); font-weight: 500; }
+        .trust-badge-label { font-size: 10px; font-weight: 700; color: var(--mkt-fg-muted); letter-spacing: 1px; text-transform: uppercase; }
+        .trust-badge-number { font-size: 28px; font-weight: 900; color: var(--mkt-fg); }
+        .trust-badge-sub { font-size: 12px; color: var(--mkt-fg-muted); font-weight: 500; }
 
         .compliance-badge {
             position: absolute; bottom: 24px; left: 24px; right: 24px;
-            background: white; border-radius: 12px;
-            padding: 16px 20px; box-shadow: 0 8px 24px rgba(0,0,0,.1);
+            background: var(--mkt-surface); border-radius: 12px;
+            padding: 16px 20px; box-shadow: var(--mkt-shadow-sm);
             display: flex; align-items: flex-start; gap: 12px;
         }
         .compliance-icon {
             width: 36px; height: 36px; border-radius: 8px;
-            background: #F0FDF4; display: flex; align-items: center;
+            background: var(--mkt-success-bg); display: flex; align-items: center;
             justify-content: center; font-size: 18px; flex-shrink: 0;
         }
-        .compliance-title { font-size: 11px; font-weight: 700; color: var(--teal); letter-spacing: .8px; text-transform: uppercase; margin-bottom: 4px; }
-        .compliance-text { font-size: 13px; color: var(--gray-700); line-height: 1.5; }
+        .compliance-title { font-size: 11px; font-weight: 700; color: var(--mkt-teal); letter-spacing: .8px; text-transform: uppercase; margin-bottom: 4px; }
+        .compliance-text { font-size: 13px; color: var(--mkt-fg-body); line-height: 1.5; }
 
         /* ── TRUST BAR ── */
-        .trust-bar { background: var(--navy); padding: 20px 32px; }
+        .trust-bar { background: var(--mkt-band-bg); padding: 20px 32px; }
         .trust-bar-inner {
             max-width: 1200px; margin: 0 auto;
             display: grid; grid-template-columns: repeat(4, 1fr);
@@ -248,29 +323,29 @@
         .trust-sub { font-size: 12px; color: rgba(255,255,255,.5); margin-top: 2px; }
 
         /* ── CATEGORIES ── */
-        .categories { padding: 80px 32px; background: var(--gray-50); }
+        .categories { padding: 80px 32px; background: var(--mkt-surface-alt); }
         .categories-inner { max-width: 1200px; margin: 0 auto; }
-        .section-eyebrow { font-size: 12px; font-weight: 700; color: var(--teal); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
-        .section-title { font-size: 36px; font-weight: 900; color: var(--navy); letter-spacing: -1px; margin-bottom: 8px; }
-        .section-sub { font-size: 16px; color: var(--gray-500); margin-bottom: 48px; }
+        .section-eyebrow { font-size: 12px; font-weight: 700; color: var(--mkt-teal); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+        .section-title { font-size: 36px; font-weight: 900; color: var(--mkt-fg); letter-spacing: -1px; margin-bottom: 8px; }
+        .section-sub { font-size: 16px; color: var(--mkt-fg-muted); margin-bottom: 48px; }
         .categories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
         .category-card {
-            background: white; border-radius: 14px;
-            padding: 28px; border: 1px solid #E2E8F0;
+            background: var(--mkt-surface); border-radius: 14px;
+            padding: 28px; border: 1px solid var(--mkt-border);
             cursor: pointer; transition: box-shadow .2s, transform .2s;
             text-decoration: none; display: block;
         }
-        .category-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,.08); transform: translateY(-2px); }
+        .category-card:hover { box-shadow: var(--mkt-shadow-card); transform: translateY(-2px); }
         .cat-icon { font-size: 32px; margin-bottom: 16px; }
-        .cat-title { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
-        .cat-desc { font-size: 13px; color: var(--gray-500); line-height: 1.6; }
-        .cat-arrow { font-size: 13px; color: var(--teal); font-weight: 600; margin-top: 16px; display: block; }
+        .cat-title { font-size: 16px; font-weight: 700; color: var(--mkt-fg); margin-bottom: 6px; }
+        .cat-desc { font-size: 13px; color: var(--mkt-fg-muted); line-height: 1.6; }
+        .cat-arrow { font-size: 13px; color: var(--mkt-teal); font-weight: 600; margin-top: 16px; display: block; }
 
         /* ── WHY ICONMED ── */
-        .why { padding: 80px 32px; background: white; }
+        .why { padding: 80px 32px; background: var(--mkt-bg); }
         .why-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
         .why-visual {
-            background: linear-gradient(135deg, #F0FDF4, #E0F2FE);
+            background: var(--mkt-why-grad);
             border-radius: 20px; height: 420px;
             display: flex; align-items: center; justify-content: center;
             font-size: 80px;
@@ -278,31 +353,31 @@
         .why-list { list-style: none; margin-top: 32px; }
         .why-list li {
             display: flex; gap: 16px; align-items: flex-start;
-            padding: 20px 0; border-bottom: 1px solid #F1F5F9;
+            padding: 20px 0; border-bottom: 1px solid var(--mkt-border-soft);
         }
         .why-list li:last-child { border-bottom: none; }
         .why-check {
             width: 28px; height: 28px; border-radius: 50%;
-            background: #F0FDF4; display: flex; align-items: center;
-            justify-content: center; color: var(--teal); font-weight: 900;
+            background: var(--mkt-success-bg); display: flex; align-items: center;
+            justify-content: center; color: var(--mkt-teal); font-weight: 900;
             flex-shrink: 0; font-size: 13px; margin-top: 2px;
         }
-        .why-item-title { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
-        .why-item-desc { font-size: 13px; color: var(--gray-500); line-height: 1.6; }
+        .why-item-title { font-size: 15px; font-weight: 700; color: var(--mkt-fg); margin-bottom: 4px; }
+        .why-item-desc { font-size: 13px; color: var(--mkt-fg-muted); line-height: 1.6; }
 
         /* ── CTA ── */
-        .cta { padding: 80px 32px; background: var(--navy); }
+        .cta { padding: 80px 32px; background: var(--mkt-band-bg); }
         .cta-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
         .cta-heading { font-size: 36px; font-weight: 900; color: white; letter-spacing: -1px; margin-bottom: 8px; }
         .cta-sub { font-size: 16px; color: rgba(255,255,255,.6); }
         .cta-actions { display: flex; gap: 14px; flex-wrap: wrap; }
         .btn-cta-primary {
-            display: inline-block; background: var(--teal); color: white;
+            display: inline-block; background: var(--mkt-teal); color: white;
             font-size: 15px; font-weight: 700; padding: 14px 32px;
             border-radius: 10px; text-decoration: none;
             transition: background .2s;
         }
-        .btn-cta-primary:hover { background: var(--teal-light); }
+        .btn-cta-primary:hover { background: var(--mkt-teal-light); }
         .btn-cta-ghost {
             display: inline-block; background: rgba(255,255,255,.08); color: white;
             font-size: 15px; font-weight: 600; padding: 14px 32px;
@@ -312,10 +387,10 @@
         .btn-cta-ghost:hover { background: rgba(255,255,255,.15); }
 
         /* ── FOOTER ── */
-        .footer { background: #060E1C; padding: 60px 32px 0; }
+        .footer { background: var(--mkt-footer-bg); padding: 60px 32px 0; }
         .footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 2fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,.06); }
         .footer-brand-name { font-size: 18px; font-weight: 800; color: white; margin-bottom: 12px; }
-        .footer-brand-name span { color: var(--teal); }
+        .footer-brand-name span { color: var(--mkt-teal); }
         .footer-tagline { font-size: 13px; color: rgba(255,255,255,.4); line-height: 1.7; margin-bottom: 24px; }
         .footer-col-title { font-size: 12px; font-weight: 700; color: rgba(255,255,255,.5); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 20px; }
         .footer-col ul { list-style: none; }
@@ -326,7 +401,7 @@
         .newsletter-form { display: flex; flex-direction: column; gap: 10px; }
         .newsletter-input { padding: 11px 16px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: white; font-size: 13px; outline: none; }
         .newsletter-input::placeholder { color: rgba(255,255,255,.3); }
-        .newsletter-btn { padding: 11px; background: var(--teal); color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
+        .newsletter-btn { padding: 11px; background: var(--mkt-teal); color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; }
         .footer-bottom { max-width: 1200px; margin: 0 auto; padding: 20px 0; text-align: center; font-size: 12px; color: rgba(255,255,255,.25); }
 
         @media (max-width: 900px) {
@@ -358,9 +433,10 @@
         </div>
         <button class="search-btn">Search</button>
         <div class="nav-actions">
+            @include('partials.theme-switch')
             <a href="{{ route('login') }}" class="btn-ghost">Sign in</a>
             <a href="{{ route('register') }}" class="btn-primary">Create Account</a>
-            <a href="{{ route('login') }}" style="color:var(--navy); font-size:22px; text-decoration:none;"><x-icon name="cart" size="22" /></a>
+            <a href="{{ route('login') }}" style="color:var(--mkt-fg); font-size:22px; text-decoration:none;"><x-icon name="cart" size="22" /></a>
         </div>
     </div>
 </nav>
