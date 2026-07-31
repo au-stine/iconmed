@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            🏪 Retailer Dashboard — {{ auth()->user()->organization }}
+            <x-icon name="storefront" size="18" /> Retailer Dashboard — {{ auth()->user()->organization }}
         </h2>
     </x-slot>
 

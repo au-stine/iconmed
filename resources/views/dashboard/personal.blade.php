@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            👤 Welcome, {{ auth()->user()->name }}
+            <x-icon name="user" size="18" /> Welcome, {{ auth()->user()->name }}
         </h2>
     </x-slot>
 

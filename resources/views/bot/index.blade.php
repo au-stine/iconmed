@@ -376,30 +376,30 @@
         <nav class="sidebar-nav">
             <div class="nav-section-title">Main</div>
             <a href="{{ route('dashboard') }}" class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                <span class="nav-icon">⊞</span> Dashboard
+                <span class="nav-icon"><x-icon name="dashboard" /></span> Dashboard
             </a>
             <a href="{{ route('products.index') }}" class="nav-item {{ request()->routeIs('products.*') ? 'active' : '' }}">
-                <span class="nav-icon">🩺</span> Products
+                <span class="nav-icon"><x-icon name="stethoscope" /></span> Products
             </a>
             <a href="{{ route('cart.index') }}" class="nav-item {{ request()->routeIs('cart.*') ? 'active' : '' }}">
-                <span class="nav-icon">🛒</span> Cart
+                <span class="nav-icon"><x-icon name="cart" /></span> Cart
             </a>
             <a href="{{ route('orders.index') }}" class="nav-item {{ request()->routeIs('orders.*') ? 'active' : '' }}">
-                <span class="nav-icon">📦</span> Orders
+                <span class="nav-icon"><x-icon name="box" /></span> Orders
             </a>
 
             <div class="nav-section-title">Tools</div>
             <a href="{{ route('bot.index') }}" class="nav-item {{ request()->routeIs('bot.*') ? 'active' : '' }}">
-                <span class="nav-icon">🤖</span> MediBot AI
+                <span class="nav-icon"><x-icon name="bot" /></span> MediBot AI
             </a>
             <a href="{{ route('profile.edit') }}" class="nav-item {{ request()->routeIs('profile.*') ? 'active' : '' }}">
-                <span class="nav-icon">👤</span> Profile
+                <span class="nav-icon"><x-icon name="user" /></span> Profile
             </a>
 
             @if(auth()->user() && auth()->user()->role === 'admin')
             <div class="nav-section-title">Admin</div>
             <a href="{{ route('products.create') }}" class="nav-item {{ request()->routeIs('products.create') ? 'active' : '' }}">
-                <span class="nav-icon">➕</span> Add Product
+                <span class="nav-icon"><x-icon name="plus" /></span> Add Product
             </a>
             @endif
         </nav>
@@ -408,7 +408,7 @@
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="logout-btn">
-                    <span>🚪</span> Logout
+                    <x-icon name="logout" /> Logout
                 </button>
             </form>
         </div>
@@ -420,16 +420,16 @@
                 <div class="topbar-title">MediBot — AI Medical Supplies Assistant</div>
             </div>
             <div class="topbar-right">
-                <a href="{{ route('cart.index') }}" class="topbar-icon">🛒</a>
-                <a href="{{ route('bot.index') }}" class="topbar-icon">🤖</a>
-                <a href="{{ route('profile.edit') }}" class="topbar-icon">👤</a>
+                <a href="{{ route('cart.index') }}" class="topbar-icon"><x-icon name="cart" /></a>
+                <a href="{{ route('bot.index') }}" class="topbar-icon"><x-icon name="bot" /></a>
+                <a href="{{ route('profile.edit') }}" class="topbar-icon"><x-icon name="user" /></a>
             </div>
         </div>
 
         <main class="page-content">
             <div class="chat-wrapper">
                 <div class="chat-header">
-                    <div class="chat-header-avatar">🤖</div>
+                    <div class="chat-header-avatar"><x-icon name="bot" size="22" /></div>
                     <div class="chat-header-info">
                         <h2>MediBot</h2>
                         <div class="chat-status">Online</div>
@@ -438,25 +438,25 @@
 
                 <div class="chat-messages">
                     <div class="message-block">
-                        <div class="message-avatar">🤖</div>
+                        <div class="message-avatar"><x-icon name="bot" size="18" /></div>
                         <div class="message-content">
-                            <p><strong>Hello IconMed Admin! 👋 I'm MediBot</strong>, your AI assistant for IconMed Supplies. I can help you with:</p>
+                            <p><strong>Hello IconMed Admin! I'm MediBot</strong>, your AI assistant for IconMed Supplies. I can help you with:</p>
                             
                             <ul class="feature-list">
                                 <li class="feature-item">
-                                    <span class="feature-icon">🩺</span> Product information & recommendations
+                                    <span class="feature-icon"><x-icon name="stethoscope" size="15" /></span> Product information & recommendations
                                 </li>
                                 <li class="feature-item">
-                                    <span class="feature-icon">🔧</span> Equipment installation & usage guides
+                                    <span class="feature-icon"><x-icon name="wrench" size="15" /></span> Equipment installation & usage guides
                                 </li>
                                 <li class="feature-item">
-                                    <span class="feature-icon">📦</span> Order & delivery questions
+                                    <span class="feature-icon"><x-icon name="box" size="15" /></span> Order & delivery questions
                                 </li>
                                 <li class="feature-item">
-                                    <span class="feature-icon">💊</span> Choosing the right medical supplies
+                                    <span class="feature-icon"><x-icon name="sparkles" size="15" /></span> Choosing the right medical supplies
                                 </li>
                                 <li class="feature-item">
-                                    <span class="feature-icon">🖼️</span> Generate images of medical equipment
+                                    <span class="feature-icon"><x-icon name="photo" size="15" /></span> Generate images of medical equipment
                                 </li>
                             </ul>
                             
@@ -468,8 +468,8 @@
                 <div class="chat-suggestions">
                     <button class="suggestion-pill" onclick="fillInput('How do I use a pulse oximeter?')">How do I use a pulse oximeter?</button>
                     <button class="suggestion-pill" onclick="fillInput('What PPE do I need for surgery?')">What PPE do I need for surgery?</button>
-                    <button class="suggestion-pill" onclick="fillInput('Generate image of surgical gloves')">🖼️ Generate image of surgical gloves</button>
-                    <button class="suggestion-pill" onclick="fillInput('Show image of pulse oximeter')">🖼️ Show image of pulse oximeter</button>
+                    <button class="suggestion-pill" onclick="fillInput('Generate image of surgical gloves')"><x-icon name="photo" size="14" /> Generate image of surgical gloves</button>
+                    <button class="suggestion-pill" onclick="fillInput('Show image of pulse oximeter')"><x-icon name="photo" size="14" /> Show image of pulse oximeter</button>
                 </div>
 
                 <div class="chat-footer">
@@ -478,12 +478,12 @@
                         <div class="input-group">
                             <input type="text" name="message" id="chat-input" placeholder="Ask about medical supplies..." required autocomplete="off">
                             <button type="submit" class="send-btn">
-                                Send <span>➤</span>
+                                Send <x-icon name="send" size="15" />
                             </button>
                         </div>
                     </form>
                     <div class="chat-disclaimer">
-                        <span class="disclaimer-icon">⚠️</span> MediBot provides general guidance only. Always consult a qualified medical professional for clinical decisions.
+                        <span class="disclaimer-icon"><x-icon name="warning" size="14" /></span> MediBot provides general guidance only. Always consult a qualified medical professional for clinical decisions.
                     </div>
                 </div>
             </div>
@@ -515,7 +515,7 @@
         // Append User Message Bubble
         const userBubble = `
             <div class="message-block" style="align-self: flex-end; flex-direction: row-reverse;">
-                <div class="message-avatar" style="background: var(--mauve); color: var(--crust);">👤</div>
+                <div class="message-avatar" style="background: var(--mauve); color: var(--crust);"><x-icon name="user" size="18" /></div>
                 <div class="message-content" style="background: var(--surface1); border-top-left-radius: 16px; border-top-right-radius: 4px;">
                     <p>${escapeHTML(userMessage)}</p>
                 </div>
@@ -528,7 +528,7 @@
         const typingId = 'typing-' + Date.now();
         const typingBubble = `
             <div class="message-block" id="${typingId}">
-                <div class="message-avatar">🤖</div>
+                <div class="message-avatar"><x-icon name="bot" size="18" /></div>
                 <div class="message-content">
                     <p><em>MediBot is thinking...</em></p>
                 </div>
@@ -564,7 +564,7 @@
 
                 const botBubble = `
                     <div class="message-block">
-                        <div class="message-avatar">🤖</div>
+                        <div class="message-avatar"><x-icon name="bot" size="18" /></div>
                         <div class="message-content">
                             <p>${formattedReply}</p>
                         </div>
@@ -581,7 +581,7 @@
             document.getElementById(typingId)?.remove();
             chatMessages.insertAdjacentHTML('beforeend', `
                 <div class="message-block">
-                    <div class="message-avatar">⚠️</div>
+                    <div class="message-avatar"><x-icon name="warning" size="18" /></div>
                     <div class="message-content" style="border: 1px solid var(--red); color: var(--red);">
                         <p>Something went wrong. Please verify your NVIDIA API key configuration.</p>
                     </div>

@@ -6,7 +6,7 @@
             </h2>
             <a href="{{ route('products.index') }}"
                 class="text-indigo-600 hover:underline text-sm">
-                ← Back to Catalog
+                <x-icon name="arrow-left" size="14" /> Back to Catalog
             </a>
         </div>
     </x-slot>
@@ -23,7 +23,7 @@
                                 alt="{{ $product->name }}"
                                 class="h-full w-full object-cover">
                         @else
-                            <span class="text-8xl">🩺</span>
+                            <x-icon name="photo" size="96" stroke="1" />
                         @endif
                     </div>
 
@@ -65,8 +65,12 @@
                         </div>
 
                         <!-- Stock -->
-                        <p class="mt-4 text-sm {{ $product->stock > 0 ? 'text-green-600' : 'text-red-500' }}">
-                            {{ $product->stock > 0 ? '✅ In Stock — '.$product->stock.' units available' : '❌ Out of Stock' }}
+                        <p class="mt-4 text-sm inline-flex items-center gap-1.5 {{ $product->stock > 0 ? 'text-green-600' : 'text-red-500' }}">
+                            @if($product->stock > 0)
+                                <x-icon name="check-circle" size="14" /> In Stock — {{ $product->stock }} units available
+                            @else
+                                <x-icon name="x-circle" size="14" /> Out of Stock
+                            @endif
                         </p>
 
                         <!-- Actions -->
@@ -74,12 +78,12 @@
                             @if($user->role === 'admin')
                                 <a href="{{ route('products.edit', $product) }}"
                                     class="bg-yellow-500 text-white px-6 py-2 rounded-lg hover:bg-yellow-600">
-                                    ✏️ Edit Product
+                                    <x-icon name="pencil" size="15" /> Edit Product
                                 </a>
                             @else
                                 @if($product->stock > 0)
                                     <button class="bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700">
-                                        🛒 Add to Cart
+                                        <x-icon name="cart" size="15" /> Add to Cart
                                     </button>
                                 @endif
                             @endif

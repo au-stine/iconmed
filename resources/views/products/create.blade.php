@@ -7,7 +7,7 @@
         <p>Register a new clinical instrument or consumable batch into the enterprise catalog.</p>
     </div>
     <a href="{{ route('products.index') }}" class="browse-btn" style="background: var(--surface0); color: var(--text);">
-        ↩ Back to Catalog
+        <x-icon name="arrow-back" size="14" /> Back to Catalog
     </a>
 </div>
 
@@ -89,7 +89,7 @@
         </div>
 
         <button type="submit" class="browse-btn" style="width: 100%; justify-content: center; border: none; cursor: pointer; padding: 14px; font-size: 14px; margin-top: 10px; background: var(--mauve); color: var(--crust);">
-            💾 Save Product & Add to Catalog
+            <x-icon name="save" size="15" /> Save Product & Add to Catalog
         </button>
     </form>
 </div>

@@ -343,30 +343,30 @@
         <nav class="sidebar-nav">
             <div class="nav-section-title">Main</div>
             <a href="{{ route('dashboard') }}" class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                <span class="nav-icon">⊞</span> Dashboard
+                <span class="nav-icon"><x-icon name="dashboard" /></span> Dashboard
             </a>
             <a href="{{ route('products.index') }}" class="nav-item {{ request()->routeIs('products.*') ? 'active' : '' }}">
-                <span class="nav-icon">🩺</span> Products
+                <span class="nav-icon"><x-icon name="stethoscope" /></span> Products
             </a>
             <a href="{{ route('cart.index') }}" class="nav-item {{ request()->routeIs('cart.*') ? 'active' : '' }}">
-                <span class="nav-icon">🛒</span> Cart
+                <span class="nav-icon"><x-icon name="cart" /></span> Cart
             </a>
             <a href="{{ route('orders.index') }}" class="nav-item {{ request()->routeIs('orders.*') ? 'active' : '' }}">
-                <span class="nav-icon">📦</span> Orders
+                <span class="nav-icon"><x-icon name="box" /></span> Orders
             </a>
 
             <div class="nav-section-title">Tools</div>
             <a href="{{ route('bot.index') }}" class="nav-item {{ request()->routeIs('bot.*') ? 'active' : '' }}">
-                <span class="nav-icon">🤖</span> MediBot AI
+                <span class="nav-icon"><x-icon name="bot" /></span> MediBot AI
             </a>
             <a href="{{ route('profile.edit') }}" class="nav-item {{ request()->routeIs('profile.*') ? 'active' : '' }}">
-                <span class="nav-icon">👤</span> Profile
+                <span class="nav-icon"><x-icon name="user" /></span> Profile
             </a>
 
             @if(auth()->user() && auth()->user()->role === 'admin')
             <div class="nav-section-title">Admin</div>
             <a href="{{ route('products.create') }}" class="nav-item {{ request()->routeIs('products.create') ? 'active' : '' }}">
-                <span class="nav-icon">➕</span> Add Product
+                <span class="nav-icon"><x-icon name="plus" /></span> Add Product
             </a>
             @endif
         </nav>
@@ -375,7 +375,7 @@
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="logout-btn">
-                    <span>🚪</span> Logout
+                    <x-icon name="logout" /> Logout
                 </button>
             </form>
         </div>
@@ -387,9 +387,9 @@
                 <div class="topbar-title">Procurement Order History</div>
             </div>
             <div class="topbar-right">
-                <a href="{{ route('cart.index') }}" class="topbar-icon">🛒</a>
-                <a href="{{ route('bot.index') }}" class="topbar-icon">🤖</a>
-                <a href="{{ route('profile.edit') }}" class="topbar-icon">👤</a>
+                <a href="{{ route('cart.index') }}" class="topbar-icon"><x-icon name="cart" /></a>
+                <a href="{{ route('bot.index') }}" class="topbar-icon"><x-icon name="bot" /></a>
+                <a href="{{ route('profile.edit') }}" class="topbar-icon"><x-icon name="user" /></a>
             </div>
         </div>
 
@@ -397,7 +397,7 @@
 
             @if(session('success'))
                 <div class="alert-success">
-                    <span>🎉</span> {{ session('success') }}
+                    <x-icon name="check-circle" size="16" /> {{ session('success') }}
                 </div>
             @endif
 
@@ -418,7 +418,7 @@
                                     <div class="order-date" style="margin-top: 4px;">Placed on: {{ $order['created_at'] ?? 'N/A' }}</div>
                                 </div>
                                 <span class="order-status {{ $order['status'] === 'delivered' ? 'delivered' : '' }}">
-                                    ● {{ $order['status'] ?? 'pending' }}
+                                    <x-icon name="dot" size="8" /> {{ $order['status'] ?? 'pending' }}
                                 </span>
                             </div>
                             
@@ -443,11 +443,11 @@
                 </div>
             @else
                 <div class="empty-state">
-                    <div class="empty-icon">📦</div>
+                    <div class="empty-icon"><x-icon name="box" size="40" stroke="1.4" /></div>
                     <h3>No orders found</h3>
                     <p>There are no past or pending orders recorded on this account session profile yet.</p>
                     <a href="{{ route('products.index') }}" class="browse-btn">
-                        Browse Supplies Catalog ➔
+                        Browse Supplies Catalog <x-icon name="arrow-right" size="15" />
                     </a>
                 </div>
             @endif

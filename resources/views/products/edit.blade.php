@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            ✏️ Edit Product — {{ $product->name }}
+            <x-icon name="pencil" size="18" /> Edit Product — {{ $product->name }}
         </h2>
     </x-slot>
 

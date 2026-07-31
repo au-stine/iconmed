@@ -142,7 +142,7 @@ RESPONSE RULES:
                 $base64Image = $artifacts[0]['base64'];
                 $imageHtml = '<img src="data:image/png;base64,' . $base64Image . '" style="max-width:100%;border-radius:8px;margin-top:8px;" alt="Generated medical image">';
                 return response()->json([
-                    'reply' => '🖼️ Here is the generated image:',
+                    'reply' => 'Here is the generated image:',
                     'image' => $imageHtml,
                     'is_image' => true
                 ]);
@@ -150,7 +150,7 @@ RESPONSE RULES:
         }
 
         return response()->json([
-            'reply' => '❌ Sorry, I could not generate the image. Error: ' . $response->status() . ' — ' . $response->body()
+            'reply' => 'Sorry, I could not generate the image. Error: ' . $response->status() . ' — ' . $response->body()
         ]);
     }
 }

@@ -255,30 +255,30 @@
         <nav class="sidebar-nav">
             <div class="nav-section-title">Main</div>
             <a href="{{ route('dashboard') }}" class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                <span class="nav-icon">⊞</span> Dashboard
+                <span class="nav-icon"><x-icon name="dashboard" /></span> Dashboard
             </a>
             <a href="{{ route('products.index') }}" class="nav-item {{ request()->routeIs('products.*') ? 'active' : '' }}">
-                <span class="nav-icon">🩺</span> Products
+                <span class="nav-icon"><x-icon name="stethoscope" /></span> Products
             </a>
             <a href="{{ route('cart.index') }}" class="nav-item {{ request()->routeIs('cart.*') ? 'active' : '' }}">
-                <span class="nav-icon">🛒</span> Cart
+                <span class="nav-icon"><x-icon name="cart" /></span> Cart
             </a>
             <a href="{{ route('orders.index') }}" class="nav-item {{ request()->routeIs('orders.*') ? 'active' : '' }}">
-                <span class="nav-icon">📦</span> Orders
+                <span class="nav-icon"><x-icon name="box" /></span> Orders
             </a>
 
             <div class="nav-section-title">Tools</div>
             <a href="{{ route('bot.index') }}" class="nav-item {{ request()->routeIs('bot.*') ? 'active' : '' }}">
-                <span class="nav-icon">🤖</span> MediBot AI
+                <span class="nav-icon"><x-icon name="bot" /></span> MediBot AI
             </a>
             <a href="{{ route('profile.edit') }}" class="nav-item {{ request()->routeIs('profile.*') ? 'active' : '' }}">
-                <span class="nav-icon">👤</span> Profile
+                <span class="nav-icon"><x-icon name="user" /></span> Profile
             </a>
 
             @if(auth()->user()->role === 'admin')
             <div class="nav-section-title">Admin</div>
             <a href="{{ route('products.create') }}" class="nav-item {{ request()->routeIs('products.create') ? 'active' : '' }}">
-                <span class="nav-icon">➕</span> Add Product
+                <span class="nav-icon"><x-icon name="plus" /></span> Add Product
             </a>
             @endif
         </nav>
@@ -287,7 +287,7 @@
             <form method="POST" action="{{ route('logout') }}">
                 @csrf
                 <button type="submit" class="logout-btn">
-                    <span>❌</span>Logout
+                    <x-icon name="logout" /> Logout
                 </button>
             </form>
         </div>
@@ -301,9 +301,9 @@
                 @endisset
             </div>
             <div class="topbar-right">
-                <a href="{{ route('cart.index') }}" class="topbar-icon">🛒</a>
-                <a href="{{ route('bot.index') }}" class="topbar-icon">🤖</a>
-                <a href="{{ route('profile.edit') }}" class="topbar-icon">👤</a>
+                <a href="{{ route('cart.index') }}" class="topbar-icon"><x-icon name="cart" /></a>
+                <a href="{{ route('bot.index') }}" class="topbar-icon"><x-icon name="bot" /></a>
+                <a href="{{ route('profile.edit') }}" class="topbar-icon"><x-icon name="user" /></a>
             </div>
         </div>
 

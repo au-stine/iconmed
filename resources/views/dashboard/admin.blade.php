@@ -1,5 +1,5 @@
 <x-app-layout>
-    <x-slot name="header">⚙️ Admin Dashboard</x-slot>
+    <x-slot name="header"><x-icon name="cog" size="18" /> Admin Dashboard</x-slot>
 
     <div>
         @if(session('success'))
@@ -11,22 +11,22 @@
             <div class="card">
                 <div class="card-title">Total Users</div>
                 <div class="card-value" style="color:var(--mauve)">{{ \App\Models\User::count() }}</div>
-                <div style="font-size:12px;color:var(--subtext);margin-top:8px;">↑ All registered users</div>
+                <div style="font-size:12px;color:var(--subtext);margin-top:8px;"><x-icon name="trending-up" size="12" /> All registered users</div>
             </div>
             <div class="card">
                 <div class="card-title">Hospitals</div>
                 <div class="card-value" style="color:var(--blue)">{{ \App\Models\User::where('role','hospital')->count() }}</div>
-                <div style="font-size:12px;color:var(--subtext);margin-top:8px;">↑ Hospital accounts</div>
+                <div style="font-size:12px;color:var(--subtext);margin-top:8px;"><x-icon name="trending-up" size="12" /> Hospital accounts</div>
             </div>
             <div class="card">
                 <div class="card-title">Retailers</div>
                 <div class="card-value" style="color:var(--green)">{{ \App\Models\User::where('role','retailer')->count() }}</div>
-                <div style="font-size:12px;color:var(--subtext);margin-top:8px;">↑ Retailer accounts</div>
+                <div style="font-size:12px;color:var(--subtext);margin-top:8px;"><x-icon name="trending-up" size="12" /> Retailer accounts</div>
             </div>
             <div class="card">
                 <div class="card-title">Personal Users</div>
                 <div class="card-value" style="color:var(--yellow)">{{ \App\Models\User::where('role','personal')->count() }}</div>
-                <div style="font-size:12px;color:var(--subtext);margin-top:8px;">↑ Personal accounts</div>
+                <div style="font-size:12px;color:var(--subtext);margin-top:8px;"><x-icon name="trending-up" size="12" /> Personal accounts</div>
             </div>
         </div>
 
@@ -105,7 +105,7 @@
                     <div style="font-size:15px;font-weight:700;color:var(--text)">Recent Orders</div>
                     <div style="font-size:12px;color:var(--subtext)">Latest customer orders</div>
                 </div>
-                <a href="{{ route('orders.index') }}" class="btn btn-surface">View All →</a>
+                <a href="{{ route('orders.index') }}" class="btn btn-surface">View All <x-icon name="arrow-right" size="14" /></a>
             </div>
             <div class="table-wrap">
                 <table>

@@ -141,7 +141,6 @@
             padding: 6px 14px; border-radius: 100px;
             margin-bottom: 24px;
         }
-        .hero-badge::before { content: '✓'; font-weight: 900; }
 
         .hero-heading {
             font-size: clamp(36px, 4.5vw, 56px);
@@ -361,7 +360,7 @@
         <div class="nav-actions">
             <a href="{{ route('login') }}" class="btn-ghost">Sign in</a>
             <a href="{{ route('register') }}" class="btn-primary">Create Account</a>
-            <a href="{{ route('login') }}" style="color:var(--navy); font-size:22px; text-decoration:none;">🛒</a>
+            <a href="{{ route('login') }}" style="color:var(--navy); font-size:22px; text-decoration:none;"><x-icon name="cart" size="22" /></a>
         </div>
     </div>
 </nav>
@@ -371,7 +370,7 @@
     <div class="subnav-inner">
         <div class="subnav-left">
             <div class="all-categories">
-                <span>☰</span> All Categories
+                <x-icon name="menu" size="16" /> All Categories
             </div>
             <a href="{{ route('login') }}">Shop</a>
             <a href="{{ route('login') }}">B2B Portal</a>
@@ -386,7 +385,7 @@
 <section class="hero">
     <div class="hero-inner">
         <div class="hero-text">
-            <div class="hero-badge">ISO 13485 · FDA · CE · KEBS Certified Supplier</div>
+            <div class="hero-badge"><x-icon name="check" size="13" stroke="2.6" />ISO 13485 · FDA · CE · KEBS Certified Supplier</div>
             <h1 class="hero-heading">
                 Medical supplies that<br>
                 hospitals <span class="accent">trust</span>,<br>
@@ -398,9 +397,9 @@
                 procurement support and bulk-pricing tiers for institutions.
             </p>
             <div class="hero-actions">
-                <a href="{{ route('login') }}" class="btn-hero-primary">Shop Catalog →</a>
+                <a href="{{ route('login') }}" class="btn-hero-primary">Shop Catalog <x-icon name="arrow-right" size="16" /></a>
                 <a href="{{ route('register') }}" class="btn-hero-secondary">Request Bulk Quote</a>
-                <span class="same-day">✓ Same-day dispatch on stocked items</span>
+                <span class="same-day"><x-icon name="check" size="14" stroke="2.6" /> Same-day dispatch on stocked items</span>
             </div>
             <div class="hero-stats">
                 <div class="stat-item">
@@ -420,7 +419,7 @@
         <div class="hero-visual">
             <div class="hero-img-wrapper">
                 <div class="hero-img-placeholder">
-                    <span class="hospital-svg">🏥</span>
+                    <span class="hospital-svg"><x-icon name="hospital" size="72" stroke="1" /></span>
                     <span class="hero-img-text">Certified Medical Supplies</span>
                 </div>
                 <div class="trust-badge">
@@ -429,7 +428,7 @@
                     <div class="trust-badge-sub">Facilities</div>
                 </div>
                 <div class="compliance-badge">
-                    <div class="compliance-icon">🛡️</div>
+                    <div class="compliance-icon"><x-icon name="shield-check" size="18" /></div>
                     <div>
                         <div class="compliance-title">Compliance Verified</div>
                         <div class="compliance-text">Every batch shipped with certificate of conformity &amp; traceable lot number.</div>
@@ -444,28 +443,28 @@
 <div class="trust-bar">
     <div class="trust-bar-inner">
         <div class="trust-item">
-            <div class="trust-icon">🚚</div>
+            <div class="trust-icon"><x-icon name="truck" size="20" /></div>
             <div>
                 <div class="trust-title">Fast Shipping</div>
                 <div class="trust-sub">Kenya-wide · same-day dispatch</div>
             </div>
         </div>
         <div class="trust-item">
-            <div class="trust-icon">🏅</div>
+            <div class="trust-icon"><x-icon name="trophy" size="20" /></div>
             <div>
                 <div class="trust-title">Medical-Grade</div>
                 <div class="trust-sub">FDA · CE · KEBS · ISO 13485</div>
             </div>
         </div>
         <div class="trust-item">
-            <div class="trust-icon">📦</div>
+            <div class="trust-icon"><x-icon name="box" size="20" /></div>
             <div>
                 <div class="trust-title">Bulk Pricing</div>
                 <div class="trust-sub">Tiered wholesale for institutions</div>
             </div>
         </div>
         <div class="trust-item">
-            <div class="trust-icon">🎧</div>
+            <div class="trust-icon"><x-icon name="support" size="20" /></div>
             <div>
                 <div class="trust-title">24/7 Support</div>
                 <div class="trust-sub">Dedicated procurement desk</div>
@@ -482,40 +481,40 @@
         <p class="section-sub">Sourced from certified manufacturers, stocked locally in Kenya.</p>
         <div class="categories-grid">
             <a href="{{ route('login') }}" class="category-card">
-                <div class="cat-icon">🔬</div>
+                <div class="cat-icon"><x-icon name="stethoscope" size="32" stroke="1.5" /></div>
                 <div class="cat-title">Diagnostic Tools</div>
                 <div class="cat-desc">Pulse oximeters, stethoscopes, blood pressure monitors and more.</div>
-                <span class="cat-arrow">Browse →</span>
+                <span class="cat-arrow">Browse <x-icon name="arrow-right" size="14" /></span>
             </a>
             <a href="{{ route('login') }}" class="category-card">
-                <div class="cat-icon">🩺</div>
+                <div class="cat-icon"><x-icon name="surgical" size="32" stroke="1.5" /></div>
                 <div class="cat-title">Surgical Equipment</div>
                 <div class="cat-desc">Precision instruments for theatre and clinical procedures.</div>
-                <span class="cat-arrow">Browse →</span>
+                <span class="cat-arrow">Browse <x-icon name="arrow-right" size="14" /></span>
             </a>
             <a href="{{ route('login') }}" class="category-card">
-                <div class="cat-icon">🧤</div>
+                <div class="cat-icon"><x-icon name="gloves" size="32" stroke="1.5" /></div>
                 <div class="cat-title">PPE</div>
                 <div class="cat-desc">Gloves, masks, gowns, face shields — bulk-ready stock.</div>
-                <span class="cat-arrow">Browse →</span>
+                <span class="cat-arrow">Browse <x-icon name="arrow-right" size="14" /></span>
             </a>
             <a href="{{ route('login') }}" class="category-card">
-                <div class="cat-icon">🧪</div>
+                <div class="cat-icon"><x-icon name="beaker" size="32" stroke="1.5" /></div>
                 <div class="cat-title">Laboratory</div>
                 <div class="cat-desc">Lab consumables, reagents, slides and specimen containers.</div>
-                <span class="cat-arrow">Browse →</span>
+                <span class="cat-arrow">Browse <x-icon name="arrow-right" size="14" /></span>
             </a>
             <a href="{{ route('login') }}" class="category-card">
-                <div class="cat-icon">📡</div>
+                <div class="cat-icon"><x-icon name="signal" size="32" stroke="1.5" /></div>
                 <div class="cat-title">Monitoring Equipment</div>
                 <div class="cat-desc">Patient monitors, ECG machines and vital sign trackers.</div>
-                <span class="cat-arrow">Browse →</span>
+                <span class="cat-arrow">Browse <x-icon name="arrow-right" size="14" /></span>
             </a>
             <a href="{{ route('login') }}" class="category-card">
-                <div class="cat-icon">🩹</div>
+                <div class="cat-icon"><x-icon name="first-aid" size="32" stroke="1.5" /></div>
                 <div class="cat-title">First Aid</div>
                 <div class="cat-desc">Wound care, bandages, emergency kits and consumables.</div>
-                <span class="cat-arrow">Browse →</span>
+                <span class="cat-arrow">Browse <x-icon name="arrow-right" size="14" /></span>
             </a>
         </div>
     </div>
@@ -524,34 +523,34 @@
 <!-- WHY ICONMED -->
 <section class="why">
     <div class="why-inner">
-        <div class="why-visual">🏥</div>
+        <div class="why-visual"><x-icon name="hospital" size="80" stroke="1" /></div>
         <div>
             <div class="section-eyebrow">Why IconMed</div>
             <h2 class="section-title">Built for Kenya's healthcare system</h2>
             <ul class="why-list">
                 <li>
-                    <div class="why-check">✓</div>
+                    <div class="why-check"><x-icon name="check" size="14" stroke="2.6" /></div>
                     <div>
                         <div class="why-item-title">Role-based pricing</div>
                         <div class="why-item-desc">Hospitals, retailers and personal users each get pricing matched to their procurement scale.</div>
                     </div>
                 </li>
                 <li>
-                    <div class="why-check">✓</div>
+                    <div class="why-check"><x-icon name="check" size="14" stroke="2.6" /></div>
                     <div>
                         <div class="why-item-title">Verified & compliant stock</div>
                         <div class="why-item-desc">Every product ships with a certificate of conformity and traceable lot number.</div>
                     </div>
                 </li>
                 <li>
-                    <div class="why-check">✓</div>
+                    <div class="why-check"><x-icon name="check" size="14" stroke="2.6" /></div>
                     <div>
                         <div class="why-item-title">AI-powered product advisor</div>
                         <div class="why-item-desc">MediBot helps you choose the right equipment and guides you through installation and use.</div>
                     </div>
                 </li>
                 <li>
-                    <div class="why-check">✓</div>
+                    <div class="why-check"><x-icon name="check" size="14" stroke="2.6" /></div>
                     <div>
                         <div class="why-item-title">M-Pesa & invoice payments</div>
                         <div class="why-item-desc">Pay via M-Pesa, bank transfer or request an invoice — built for Kenyan institutions.</div>
@@ -570,7 +569,7 @@
             <p class="cta-sub">Join 180+ hospitals and clinics across Kenya.</p>
         </div>
         <div class="cta-actions">
-            <a href="{{ route('register') }}" class="btn-cta-primary">Create Account →</a>
+            <a href="{{ route('register') }}" class="btn-cta-primary">Create Account <x-icon name="arrow-right" size="16" /></a>
             <a href="{{ route('login') }}" class="btn-cta-ghost">Browse Catalog</a>
         </div>
     </div>

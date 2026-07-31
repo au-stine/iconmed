@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-            📋 Checkout
+            <x-icon name="clipboard" size="18" /> Checkout
         </h2>
     </x-slot>
 
@@ -42,12 +42,12 @@
                                 <x-input-label for="payment_method" :value="__('Payment Method')" />
                                 <select id="payment_method" name="payment_method"
                                     class="block mt-1 w-full border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 rounded-md shadow-sm">
-                                    <option value="mpesa">📱 M-Pesa</option>
-                                    <option value="bank_transfer">🏦 Bank Transfer</option>
+                                    <option value="mpesa">M-Pesa</option>
+                                    <option value="bank_transfer">Bank Transfer</option>
                                     @if(auth()->user()->role === 'hospital' || auth()->user()->role === 'retailer')
-                                        <option value="invoice">📄 Invoice (Pay Later)</option>
+                                        <option value="invoice">Invoice (Pay Later)</option>
                                     @endif
-                                    <option value="cash">💵 Cash on Delivery</option>
+                                    <option value="cash">Cash on Delivery</option>
                                 </select>
                                 <x-input-error :messages="$errors->get('payment_method')" class="mt-2" />
                             </div>
@@ -61,7 +61,7 @@
                             </div>
 
                             <x-primary-button class="w-full justify-center py-3">
-                                ✅ Place Order
+                                <x-icon name="check-circle" size="15" /> Place Order
                             </x-primary-button>
                         </form>
                     </div>
@@ -98,7 +98,7 @@
 
                     <a href="{{ route('cart.index') }}"
                         class="mt-4 block text-center text-indigo-600 hover:underline text-sm">
-                        ← Edit Cart
+                        <x-icon name="arrow-left" size="14" /> Edit Cart
                     </a>
                 </div>
             </div>

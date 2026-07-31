@@ -2,10 +2,10 @@
     <x-slot name="header">
         <div class="flex justify-between items-center">
             <h2 class="font-semibold text-xl text-gray-800 dark:text-gray-200 leading-tight">
-                📦 Order {{ $order->order_number }}
+                <x-icon name="box" size="18" /> Order {{ $order->order_number }}
             </h2>
             <a href="{{ route('orders.index') }}" class="text-indigo-600 hover:underline text-sm">
-                ← All Orders
+                <x-icon name="arrow-left" size="14" /> All Orders
             </a>
         </div>
     </x-slot>
@@ -76,7 +76,7 @@
                                             <img src="{{ Storage::url($item->product->image) }}"
                                                 class="w-full h-full object-cover rounded-lg">
                                         @else
-                                            <span class="text-2xl">🩺</span>
+                                            <x-icon name="photo" size="24" />
                                         @endif
                                     </div>
                                     <div class="flex-1">
