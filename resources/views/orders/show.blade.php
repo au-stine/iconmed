@@ -44,24 +44,73 @@
                         </div>
 
                         <!-- Admin Status Update -->
-                        @if(auth()->user()->role === 'admin')
+                        @can('updateStatus', $order)
                             <form method="POST" action="{{ route('orders.updateStatus', $order) }}"
-                                class="mt-4 flex gap-3 items-center">
+                                class="mt-4 flex gap-3 items-center flex-wrap">
                                 @csrf
                                 @method('PATCH')
-                                <select name="status"
-                                    class="border-gray-300 dark:border-gray-700 dark:bg-gray-900 dark:text-gray-300 rounded-md shadow-sm text-sm">
-                                    @foreach(['pending','confirmed','processing','shipped','delivered','cancelled'] as $status)
+                                <select name="status" class="form-select" style="max-width:200px;">
+                                    @foreach(\App\Models\Order::STATUSES as $status)
                                         <option value="{{ $status }}" {{ $order->status == $status ? 'selected' : '' }}>
                                             {{ ucfirst($status) }}
                                         </option>
                                     @endforeach
                                 </select>
-                                <button type="submit"
-                                    class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700">
-                                    Update Status
-                                </button>
+                                <button type="submit" class="btn btn-mauve">Update status</button>
+                                @if(! $order->isApproved() && ! $order->isCancelled())
+                                    <span class="text-sm text-gray-500">
+                                        Set to <strong>confirmed</strong> to release documents to the customer.
+                                    </span>
+                                @endif
                             </form>
+                        @endcan
+                    </div>
+
+                    <!-- Documents -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
+                        <h3 class="font-bold text-gray-800 dark:text-gray-200 mb-1">Documents</h3>
+
+                        @if($order->isCancelled())
+                            <p class="text-sm text-gray-500">
+                                This order was cancelled. No documents are issued for cancelled orders.
+                            </p>
+                        @elseif($order->isApproved())
+                            <p class="text-sm text-gray-500 mb-4">
+                                Approved on {{ $order->updated_at->format('d M Y') }}. Each downloads as a PDF.
+                            </p>
+                            <div class="flex gap-3 flex-wrap">
+                                <a href="{{ route('orders.invoice', $order) }}" class="btn btn-mauve">
+                                    <x-icon name="document" size="14" /> Invoice
+                                </a>
+                                <a href="{{ route('orders.cash-sale', $order) }}" class="btn btn-surface">
+                                    <x-icon name="cash" size="14" /> Cash sale
+                                </a>
+                                <a href="{{ route('orders.delivery-note', $order) }}" class="btn btn-surface">
+                                    <x-icon name="truck" size="14" /> Delivery note
+                                </a>
+                            </div>
+                        @else
+                            <p class="text-sm text-gray-500">
+                                <x-icon name="warning" size="14" />
+                                Awaiting administrator approval. The invoice, cash sale and delivery note
+                                become available once this order is confirmed.
+                            </p>
+                            @can('updateStatus', $order)
+                                <p class="text-sm text-gray-500 mt-3">
+                                    As an administrator you can still preview them:
+                                </p>
+                                <div class="flex gap-3 flex-wrap mt-2">
+                                    <a href="{{ route('orders.invoice', $order) }}" class="btn btn-surface">
+                                        <x-icon name="document" size="14" /> Preview invoice
+                                    </a>
+                                    <a href="{{ route('orders.cash-sale', $order) }}" class="btn btn-surface">
+                                        <x-icon name="cash" size="14" /> Preview cash sale
+                                    </a>
+                                    <a href="{{ route('orders.delivery-note', $order) }}" class="btn btn-surface">
+                                        <x-icon name="truck" size="14" /> Preview delivery note
+                                    </a>
+                                </div>
+                            @endcan
                         @endif
                     </div>
 

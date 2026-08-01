@@ -16,6 +16,10 @@
                             Delivery & Payment Details
                         </h3>
 
+                        @error('cart')
+                            <div class="alert alert-error">{{ $message }}</div>
+                        @enderror
+
                         <form method="POST" action="{{ route('checkout.store') }}">
                             @csrf
 
@@ -74,16 +78,16 @@
                     </h3>
 
                     <div class="space-y-3">
-                        @foreach($cart->items as $item)
+                        @foreach($cart as $item)
                             <div class="flex justify-between text-sm">
                                 <div>
                                     <p class="text-gray-800 dark:text-gray-200 font-medium">
-                                        {{ $item->product->name }}
+                                        {{ $item['name'] }}
                                     </p>
-                                    <p class="text-gray-500">x{{ $item->quantity }}</p>
+                                    <p class="text-gray-500">x{{ $item['quantity'] }}</p>
                                 </div>
                                 <span class="text-gray-800 dark:text-gray-200 font-semibold">
-                                    KES {{ number_format($item->subtotal(), 2) }}
+                                    KES {{ number_format($item['price'] * $item['quantity'], 2) }}
                                 </span>
                             </div>
                         @endforeach
@@ -92,7 +96,7 @@
                     <div class="border-t dark:border-gray-700 mt-4 pt-4">
                         <div class="flex justify-between font-bold text-gray-800 dark:text-gray-200 text-lg">
                             <span>Total</span>
-                            <span>KES {{ number_format($cart->total(), 2) }}</span>
+                            <span>KES {{ number_format($subtotal, 2) }}</span>
                         </div>
                     </div>
 

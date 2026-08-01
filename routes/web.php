@@ -7,6 +7,7 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\DocumentController;
 use App\Http\Controllers\BotController;
 
 Route::get('/', function () {
@@ -23,15 +24,13 @@ Route::middleware(['auth'])->group(function () {
     // Products
     Route::resource('products', ProductController::class);
 
-    // Cart
-    
+    // Shopping Cart Routes
     Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
-    Route::post('/cart/add/{product}', [CartController::class, 'add'])->name('cart.add');
-    Route::patch('/cart/update/{item}', [CartController::class, 'update'])->name('cart.update');
-    Route::delete('/cart/remove/{item}', [CartController::class, 'remove'])->name('cart.remove');
-    Route::delete('/cart/clear', [CartController::class, 'clear'])->name('cart.clear');
+    Route::post('/cart/add/{id}', [CartController::class, 'add'])->name('cart.add');
+    Route::post('/cart/update/{id}', [CartController::class, 'update'])->name('cart.update');
+    Route::delete('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
+    Route::post('/cart/add/{id}', [App\Http\Controllers\CartController::class, 'add'])->name('cart.add');
 
-  
 
     // Checkout
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
@@ -39,9 +38,16 @@ Route::middleware(['auth'])->group(function () {
 
     // Orders
     Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
-    Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
     Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
-    
+    Route::patch('/orders/{order}/status', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
+
+    // Generated documents (PDF). Order-scoped ones are gated by OrderPolicy
+    // on both ownership and admin approval.
+    Route::get('/orders/{order}/invoice', [DocumentController::class, 'invoice'])->name('orders.invoice');
+    Route::get('/orders/{order}/cash-sale', [DocumentController::class, 'cashSale'])->name('orders.cash-sale');
+    Route::get('/orders/{order}/delivery-note', [DocumentController::class, 'deliveryNote'])->name('orders.delivery-note');
+    Route::post('/inventory/export', [DocumentController::class, 'inventory'])->name('inventory.export');
+
 
     // AI Bot
     Route::get('/bot', [BotController::class, 'index'])->name('bot.index');

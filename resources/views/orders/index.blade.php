@@ -393,39 +393,59 @@
                 </div>
             </div>
 
-            @if(isset($orders) && count($orders) > 0)
+            @if($orders->total() > 0)
                 <div class="orders-list">
                     @foreach($orders as $order)
                         <div class="order-card">
                             <div class="order-card-meta">
                                 <div>
-                                    <span class="order-id">Order #{{ $order['id'] ?? 'N/A' }}</span>
-                                    <div class="order-date" style="margin-top: 4px;">Placed on: {{ $order['created_at'] ?? 'N/A' }}</div>
-                                </div>
-                                <span class="order-status {{ $order['status'] === 'delivered' ? 'delivered' : '' }}">
-                                    <x-icon name="dot" size="8" /> {{ $order['status'] ?? 'pending' }}
-                                </span>
-                            </div>
-                            
-                            <div class="order-items-grid">
-                                @foreach($order['items'] ?? [] as $item)
-                                    <div class="order-item-row">
-                                        <span class="order-item-name">
-                                            {{ $item['name'] }}
-                                            <span class="order-item-qty">x{{ $item['quantity'] }}</span>
-                                        </span>
-                                        <span class="order-item-price">KES {{ number_format($item['price'] * $item['quantity'], 2) }}</span>
+                                    <a href="{{ route('orders.show', $order) }}" class="order-id" style="text-decoration:none;">
+                                        {{ $order->order_number }}
+                                    </a>
+                                    <div class="order-date" style="margin-top: 4px;">
+                                        Placed {{ $order->created_at->format('d M Y, H:i') }}
+                                        @if(auth()->user()->isAdmin())
+                                            &middot; {{ $order->user->name }}
+                                        @endif
                                     </div>
-                                @endforeach
+                                </div>
+                                <span class="order-status {{ $order->status === 'delivered' ? 'delivered' : '' }}">
+                                    <x-icon name="dot" size="8" /> {{ ucfirst($order->status) }}
+                                </span>
                             </div>
 
                             <div class="order-total-row">
-                                <span class="order-total-label">Fulfillment Total:</span>
-                                <span class="order-total-amount">KES {{ number_format($order['total'] ?? 0, 2) }}</span>
+                                <span class="order-total-label">
+                                    {{ $order->items_count }} {{ Str::plural('line', $order->items_count) }}
+                                    &middot; {{ $order->paymentMethodLabel() }}
+                                </span>
+                                <span class="order-total-amount">KES {{ number_format($order->total, 2) }}</span>
+                            </div>
+
+                            <div style="display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; align-items:center;">
+                                <a href="{{ route('orders.show', $order) }}" class="btn btn-surface">View order</a>
+
+                                @if($order->isApproved())
+                                    <a href="{{ route('orders.invoice', $order) }}" class="btn btn-surface">
+                                        <x-icon name="document" size="13" /> Invoice
+                                    </a>
+                                    <a href="{{ route('orders.cash-sale', $order) }}" class="btn btn-surface">
+                                        <x-icon name="cash" size="13" /> Cash sale
+                                    </a>
+                                    <a href="{{ route('orders.delivery-note', $order) }}" class="btn btn-surface">
+                                        <x-icon name="truck" size="13" /> Delivery note
+                                    </a>
+                                @elseif($order->isCancelled())
+                                    <span class="order-date">Cancelled — no documents issued.</span>
+                                @else
+                                    <span class="order-date">Documents unlock once approved.</span>
+                                @endif
                             </div>
                         </div>
                     @endforeach
                 </div>
+
+                <div style="margin-top:24px;">{{ $orders->links() }}</div>
             @else
                 <div class="empty-state">
                     <div class="empty-icon"><x-icon name="box" size="40" stroke="1.4" /></div>
