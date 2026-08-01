@@ -11,10 +11,9 @@
     {{-- Loaded before the block below so the Catppuccin rules win over Tailwind preflight. --}}
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    @include("partials.theme-script")
-
-    @include("partials.theme-tokens")
-
+    @include('partials.theme-script')
+    @include('partials.theme-tokens')
+    @include('partials.theme-forms')
 
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -171,18 +170,8 @@
         .badge-yellow { background: var(--yellow-soft); color: var(--yellow); }
         .badge-peach { background: var(--peach-soft); color: var(--peach); }
 
-        /* ── BUTTONS ── */
-        .btn {
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 9px 18px; border-radius: 8px;
-            font-size: 13px; font-weight: 600; border: none;
-            cursor: pointer; text-decoration: none; transition: opacity .15s;
-        }
-        .btn:hover { opacity: .85; }
-        .btn-mauve { background: var(--mauve); color: var(--crust); }
-        .btn-surface { background: var(--surface0); color: var(--text); }
-        .btn-red { background: var(--red-soft); color: var(--red); }
-        .btn-green { background: var(--green-soft); color: var(--green); }
+        /* Buttons and form controls now live in partials/theme-forms,
+           shared with the guest layout. */
 
         /* ── TABLE ── */
         .table-wrap { overflow-x: auto; }
@@ -191,19 +180,6 @@
         td { padding: 14px 16px; font-size: 13px; color: var(--text); border-bottom: 1px solid var(--surface0); }
         tr:last-child td { border-bottom: none; }
         tr:hover td { background: var(--surface0); }
-
-        /* ── FORMS ── */
-        .form-label { font-size: 12px; font-weight: 600; color: var(--subtext); margin-bottom: 6px; display: block; letter-spacing: .4px; }
-        .form-input, .form-select, .form-textarea {
-            width: 100%; padding: 10px 14px;
-            background: var(--surface0); border: 1px solid var(--surface1);
-            border-radius: 8px; color: var(--text); font-size: 13px;
-            outline: none; transition: border-color .15s;
-            font-family: var(--font);
-        }
-        .form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--mauve); }
-        .form-input::placeholder, .form-textarea::placeholder { color: var(--surface2); }
-        .form-error { font-size: 12px; color: var(--red); margin-top: 4px; }
 
         /* ── ALERTS ── */
         .alert { padding: 12px 16px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
