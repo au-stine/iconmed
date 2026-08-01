@@ -476,12 +476,12 @@
             </div>
 
             <!-- CART INTERFACE CHECK -->
-            @if(isset($cartItems) && count($cartItems) > 0)
+            @if(!empty($cart))
                 <div class="cart-grid">
                     <!-- ITEMS LIST -->
                     <div class="cart-items-list">
                         @php $subtotal = 0; @endphp
-                        @foreach($cartItems as $itemId => $item)
+                        @foreach($cart as $itemId => $item)
                             @php 
                                 $itemPrice = $item['price'] ?? 0;
                                 $itemQuantity = $item['quantity'] ?? 1;
@@ -497,9 +497,7 @@
 
                                 <!-- Quantity Form Update -->
                                 <form action="{{ route('cart.update', $itemId) }}" method="POST" class="quantity-form">
-                                    @csrf
-                                    @method('PATCH')
-                                    <input type="number" name="quantity" class="qty-input" value="{{ $itemQuantity }}" min="1" max="100">
+                                    @csrf                                    <input type="number" name="quantity" class="qty-input" value="{{ $itemQuantity }}" min="1" max="100">
                                     <button type="submit" class="update-qty-btn">Update</button>
                                 </form>
 
@@ -539,12 +537,12 @@
                             <span>KES {{ number_format($subtotal, 2) }}</span>
                         </div>
 
-                        <form action="{{ route('orders.store') }}" method="POST">
-                            @csrf
-                            <button type="submit" class="checkout-btn">
-                                Proceed to Checkout <x-icon name="arrow-right" size="15" />
-                            </button>
-                        </form>
+                        {{-- Goes to the checkout form, which collects the delivery
+                             and payment details an invoice needs. --}}
+                        <a href="{{ route('checkout.index') }}" class="checkout-btn"
+                           style="text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px;">
+                            Proceed to Checkout <x-icon name="arrow-right" size="15" />
+                        </a>
                     </div>
                 </div>
             @else
