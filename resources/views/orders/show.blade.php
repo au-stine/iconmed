@@ -66,6 +66,64 @@
                         @endcan
                     </div>
 
+                    <!-- Payment -->
+                    <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6" id="payment-panel">
+                        <h3 class="font-bold text-gray-800 dark:text-gray-200 mb-1">Payment</h3>
+                        <p class="text-sm text-gray-500 mb-3">
+                            Method: {{ $order->paymentMethodLabel() }}
+                        </p>
+
+                        <div id="payment-state">
+                            @if($order->isPaid())
+                                <span class="badge badge-green">Paid</span>
+                                @if($order->mpesa_receipt)
+                                    <span class="text-sm text-gray-500 ml-2">Receipt {{ $order->mpesa_receipt }}</span>
+                                @endif
+                                @if($order->paid_at)
+                                    <p class="text-sm text-gray-500 mt-2">{{ $order->paid_at->format('d M Y, H:i') }}</p>
+                                @endif
+                            @elseif($order->isAwaitingPayment())
+                                <span class="badge badge-yellow">Awaiting payment</span>
+                                <p class="text-sm text-gray-500 mt-2">
+                                    A prompt was sent to {{ $order->mpesa_phone ?? $order->phone }}.
+                                    Enter your M-Pesa PIN to complete payment — this page updates automatically.
+                                </p>
+                            @elseif($order->payment_status === 'failed')
+                                <span class="badge badge-red">Payment failed</span>
+                                <p class="text-sm text-gray-500 mt-2">
+                                    {{ $order->payment_failure_reason ?? 'The payment was not completed.' }}
+                                    You can still pay using the details on your invoice.
+                                </p>
+                            @else
+                                <span class="badge badge-mauve">Unpaid</span>
+                                <p class="text-sm text-gray-500 mt-2">
+                                    Settle using the bank details on your invoice, quoting {{ $order->order_number }}.
+                                </p>
+                            @endif
+                        </div>
+                    </div>
+
+                    @if($order->isAwaitingPayment())
+                        <script>
+                            // Poll while the STK prompt is outstanding. This is also the
+                            // primary settlement path when no public callback URL is set,
+                            // since Safaricom cannot reach a local server.
+                            (function () {
+                                var url = @json(route('orders.payment-status', $order));
+                                var tries = 0;
+                                var timer = setInterval(function () {
+                                    if (++tries > 40) { clearInterval(timer); return; }   // ~2 min
+                                    fetch(url, { headers: { 'Accept': 'application/json' } })
+                                        .then(function (r) { return r.ok ? r.json() : null; })
+                                        .then(function (d) {
+                                            if (d && d.settled) { clearInterval(timer); window.location.reload(); }
+                                        })
+                                        .catch(function () { /* keep polling */ });
+                                }, 3000);
+                            })();
+                        </script>
+                    @endif
+
                     <!-- Documents -->
                     <div class="bg-white dark:bg-gray-800 rounded-lg shadow p-6">
                         <h3 class="font-bold text-gray-800 dark:text-gray-200 mb-1">Documents</h3>

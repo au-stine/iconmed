@@ -25,6 +25,13 @@ class Order extends Model
         'order_number',
         'status',
         'payment_method',
+        'payment_status',
+        'mpesa_checkout_request_id',
+        'mpesa_merchant_request_id',
+        'mpesa_receipt',
+        'mpesa_phone',
+        'payment_failure_reason',
+        'paid_at',
         'total',
         'shipping_address',
         'phone',
@@ -35,7 +42,42 @@ class Order extends Model
     {
         return [
             'total'   => 'decimal:2',
+            'paid_at' => 'datetime',
         ];
+    }
+
+    public function isPaid(): bool
+    {
+        return $this->payment_status === 'paid';
+    }
+
+    public function isAwaitingPayment(): bool
+    {
+        return $this->payment_status === 'pending';
+    }
+
+    /** M-Pesa is the only method settled in-app; the rest are handled offline. */
+    public function usesMpesa(): bool
+    {
+        return $this->payment_method === 'mpesa';
+    }
+
+    public function markPaid(?string $receipt = null): void
+    {
+        $this->forceFill([
+            'payment_status'         => 'paid',
+            'mpesa_receipt'          => $receipt ?: $this->mpesa_receipt,
+            'payment_failure_reason' => null,
+            'paid_at'                => now(),
+        ])->save();
+    }
+
+    public function markPaymentFailed(string $reason): void
+    {
+        $this->forceFill([
+            'payment_status'         => 'failed',
+            'payment_failure_reason' => $reason,
+        ])->save();
     }
 
     public function user()

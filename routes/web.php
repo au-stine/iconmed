@@ -8,11 +8,17 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\CheckoutController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\DocumentController;
+use App\Http\Controllers\MpesaController;
 use App\Http\Controllers\BotController;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+// Safaricom posts here. Outside the auth group by necessity, and CSRF-exempt
+// (see bootstrap/app.php). The handler re-queries Daraja rather than trusting
+// the request body, so an unauthenticated POST cannot mark an order paid.
+Route::post('/mpesa/callback', [MpesaController::class, 'callback'])->name('mpesa.callback');
 
 Route::middleware(['auth'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -30,7 +36,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/cart/update/{id}', [CartController::class, 'update'])->name('cart.update');
     Route::delete('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
     Route::post('/cart/add/{id}', [App\Http\Controllers\CartController::class, 'add'])->name('cart.add');
-
+  
 
     // Checkout
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout.index');
@@ -47,6 +53,9 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/orders/{order}/cash-sale', [DocumentController::class, 'cashSale'])->name('orders.cash-sale');
     Route::get('/orders/{order}/delivery-note', [DocumentController::class, 'deliveryNote'])->name('orders.delivery-note');
     Route::post('/inventory/export', [DocumentController::class, 'inventory'])->name('inventory.export');
+
+    // Browser polls this for the M-Pesa outcome; it re-queries Daraja.
+    Route::get('/orders/{order}/payment-status', [MpesaController::class, 'status'])->name('orders.payment-status');
 
 
     // AI Bot

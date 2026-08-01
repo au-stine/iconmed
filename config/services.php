@@ -38,4 +38,35 @@ return [
     'nvidia' => [
         'key' => env('NVIDIA_API_KEY'),
     ],
+
+    /*
+    |----------------------------------------------------------------------
+    | Safaricom Daraja (M-Pesa STK Push)
+    |----------------------------------------------------------------------
+    |
+    | Defaults target the SANDBOX. 174379 is Safaricom's public test
+    | shortcode and the passkey below is their published sandbox passkey —
+    | neither is a secret, and neither moves real money.
+    |
+    | For production set MPESA_ENV=production and supply your own shortcode,
+    | passkey, consumer key and secret via .env. Never commit those.
+    |
+    | Without a consumer key/secret configured the integration is inert:
+    | MpesaService::isConfigured() returns false and checkout falls back to
+    | treating M-Pesa as a manual payment method.
+    |
+    */
+    'mpesa' => [
+        'env'             => env('MPESA_ENV', 'sandbox'),
+        'consumer_key'    => env('MPESA_CONSUMER_KEY'),
+        'consumer_secret' => env('MPESA_CONSUMER_SECRET'),
+        'shortcode'       => env('MPESA_SHORTCODE', '174379'),
+        'passkey'         => env('MPESA_PASSKEY', 'bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919'),
+
+        // Safaricom must reach this over public HTTPS. Left unset while
+        // developing locally; the status poll covers that case.
+        'callback_url'    => env('MPESA_CALLBACK_URL'),
+
+        'timeout'         => (int) env('MPESA_TIMEOUT', 30),
+    ],
 ];

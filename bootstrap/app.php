@@ -12,7 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Safaricom cannot present a CSRF token. The handler compensates by
+        // re-querying Daraja instead of trusting the callback body.
+        $middleware->validateCsrfTokens(except: [
+            'mpesa/callback',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
