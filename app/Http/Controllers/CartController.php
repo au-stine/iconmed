@@ -12,64 +12,78 @@ class CartController extends Controller
      */
     public function index()
     {
-        // Retrieve cart items from session (default to an empty array)
-        $cartItems = session()->get('cart', []);
+        $cart = session()->get('cart', []);
         
-        return view('cart.index', compact('cartItems'));
+        // Calculate totals dynamically for the index view
+        $subtotal = 0;
+        foreach ($cart as $item) {
+            $subtotal += ($item['price'] ?? 0) * ($item['quantity'] ?? 1);
+        }
+
+        return view('cart.index', compact('cart', 'subtotal'));
     }
 
     /**
      * Add a product to the procurement cart.
      */
-    public function add(Request $request, $productId)
+    public function add(Request $request, $id)
     {
-        // Find the product or throw a 404 if it doesn't exist
-        $product = Product::findOrFail($productId);
-        
-        // Get existing cart from session
+        $product = Product::findOrFail($id);
         $cart = session()->get('cart', []);
 
-        // If the product is already in the cart, increment its quantity
-        if (isset($cart[$productId])) {
-            $cart[$productId]['quantity']++;
+        // Determine logged-in user's role (defaults to 'personal')
+        $userRole = strtolower(auth()->user()->role ?? 'personal');
+
+        // Dynamically assign correct price based on database schema tiers
+        if (in_array($userRole, ['admin', 'hospital'])) {
+            $price = $product->price_hospital;
+        } elseif ($userRole === 'retailer') {
+            $price = $product->price_retailer;
         } else {
-            // Otherwise, add it as a new item
-            $cart[$productId] = [
-                "name"     => $product->name,
-                "quantity" => 1,
-                "price"    => $product->price,
-                "category" => $product->category ?? 'General'
+            $price = $product->price_personal;
+        }
+
+        // Fallback safety if specific price column is null or empty
+        $price = $price ?? $product->price_personal ?? 0;
+
+        // If item already exists in cart, increment quantity; otherwise add new entry
+        if (isset($cart[$id])) {
+            $cart[$id]['quantity'] += (int) $request->input('quantity', 1);
+        } else {
+            $cart[$id] = [
+                'name'     => $product->name,
+                'quantity' => (int) $request->input('quantity', 1),
+                'price'    => (float) $price,
+                'category' => $product->category,
+                'image'    => $product->image,
             ];
         }
 
-        // Save the updated cart back to the session
+        // Save back to session and force explicit disk write before redirecting
         session()->put('cart', $cart);
+        session()->save();
 
-        // Redirect directly to the cart page with a success toast/message
-        return redirect()->route('cart.index')->with('success', 'Product successfully added to your cart!');
+        return redirect()->route('cart.index')->with('success', 'Product added to procurement cart!');
     }
 
     /**
-     * Update the quantity of an item in the cart.
+     * Update the quantity of a cart item.
      */
     public function update(Request $request, $id)
     {
-        $request->validate([
-            'quantity' => 'required|integer|min:1|max:100',
-        ]);
-
         $cart = session()->get('cart', []);
 
         if (isset($cart[$id])) {
-            $cart[$id]['quantity'] = (int) $request->quantity;
+            $cart[$id]['quantity'] = max(1, (int) $request->input('quantity', 1));
             session()->put('cart', $cart);
+            session()->save();
         }
 
-        return redirect()->back()->with('success', 'Cart updated successfully.');
+        return redirect()->route('cart.index')->with('success', 'Cart updated successfully!');
     }
 
     /**
-     * Remove an item from the cart entirely.
+     * Remove an item from the cart.
      */
     public function remove($id)
     {
@@ -78,8 +92,20 @@ class CartController extends Controller
         if (isset($cart[$id])) {
             unset($cart[$id]);
             session()->put('cart', $cart);
+            session()->save();
         }
 
-        return redirect()->back()->with('success', 'Item removed from cart.');
+        return redirect()->route('cart.index')->with('success', 'Item removed from procurement cart!');
+    }
+
+    /**
+     * Clear all items from the cart.
+     */
+    public function clear()
+    {
+        session()->forget('cart');
+        session()->save();
+
+        return redirect()->route('cart.index')->with('success', 'Procurement cart cleared.');
     }
 }
